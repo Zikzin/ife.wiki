@@ -201,3 +201,24 @@
 `</script> `
 
 ### 5、控制类名（className 属性）
+- className 属性设置或返回元素的class 属性。
+- `object.className = classname`
+  - 1.获取元素的class 属性
+  - 2. 为网页内的某个元素指定一个css样式来更改该元素的外观
+
+` <p id="p1" > JavaScript使网页显示动态效果并实现与用户交互功能。</p>`
+    `<input type="button" value="添加样式" onclick="add()"/>`
+	`<p id="p2" class="one">JavaScript使网页显示动态效果并实现与用户交互功能。</p>`
+    `<input type="button" value="更改外观" onclick="modify()"/>`
+
+	`<script type="text/javascript">`
+	   `function add(){`
+	      `var p1 = document.getElementById("p1");`
+	      `p1.className = 'one';`
+	   `}`
+	   `function modify(){`
+	      `var p2 = document.getElementById("p2");`
+	      `p2.className = 'two';`
+	   `}`
+	`</script>`
+
