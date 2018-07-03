@@ -8,11 +8,42 @@
   - 2.然后可以使用任意多个英文字母、数字、下划线(_)或者美元符($)组成。  
   - 3.不能使用JavaScript关键词与JavaScript保留字。
 
-- 变量要先声明再赋值 
+- 变量要先声明再赋值(用 var 或 let 语句声明的变量，如果没有赋初始值，则其值为 undefined。)
 
  ` var mychar;`
   `mychar="javascript";`
   `var mynum = 6;`
+
+  - 你可以使用 undefined 来判断变量是否已赋值.( 以下的代码中，变量input未被赋值，因而if条件语句的求值结果是true。)
+  `var input;`
+  `if(input === undefined){`
+     `doThis();`
+  `} else {`
+     `doThat();`
+  }
+ 
+  - undefined 值在布尔类型环境中会被当作 false。例如，下面的代码将会执行函数 myFunction，因为数组myArray中的元素未被赋值：
+  
+    `var myArray = [];`
+
+    `if (!myArray[0]) {`
+      `myFunction(); `
+    `}`
+
+  - 数值类型环境中 undefined 值会被转换为 NaN。
+  ` var a;`
+   `// 计算为 NaN`
+   `a + 2;`
+  
+  - 当你对一个 null 变量求值时，空值 null 在数值类型环境中会被当作0来对待，而布尔类型环境中会被当作 false。例如：  
+   
+    `var n = null;`
+    `typeof(n);`
+    `// "object"`
+    `// The Null type has exactly one value, called null.`
+    `console.log(n * 32); // 0`
+
+
 
 - 变量可以重复赋值
 
@@ -23,6 +54,21 @@
 - 注意:
   - 在JS中区分大小写，如变量mychar与myChar是不一样的，表示是两个变量。
   - 变量虽然也可以不声明，直接使用，但不规范，需要先声明，后使用。
+
+- 变量的作用域
+  - 在所有函数之外声明的变量，叫做全局变量，因为它可被当前文档中的任何其他代码所访问。在函数内部声明的变量，叫做局部变量，因为它只能在该函数内部访问。
+  - ECMAScript 6 之前的JavaScript没有 语句块 作用域；相反，语句块中声明的变量将成为语句块所在代码段的局部变量。例如，如下的代码将在控制台输出 5，因为 x 的作用域是声明了 x 的那个函数（或全局范围），而不是 if 语句块。
+  - `if (true) {`
+       `var x = 5;`
+   `}`
+   `console.log(x); // 5`
+
+  - 如果使用 ECMAScript 6 中的 let 声明，上述行为将发生变化。
+  - `if (true) {`
+      `let y = 5;`
+    `}`
+    `console.log(y); // ReferenceError: y is not defined`
+
 
 ## 二、什么是函数
 - 函数是完成某个特定功能的一组语句。如没有函数，完成任务可能需要五行、十行、甚至更多的代码。这时我们就可以把完成特定功能的代码块放到一个函数里，直接调用这个函数，就省重复输入大量代码的麻烦。
@@ -221,4 +267,25 @@
 	      `p2.className = 'two';`
 	   `}`
 	`</script>`
+
+## 九、运算符
+### 相等： === 
+- 它将测试两个值是否相等，而且会返回一个 true/false （布尔型）值。
+
+### 非，不等：! 、 !=
+- 经常与相等运算一起使用，非运算符在JS中表示逻辑非——它也返回一个布尔值。
+- 原本的值是 true ，但是返回了 false 因为之后我们做了非运算：
+
+  `var myVariable = 3;`
+
+  `!myVariable === 3;    // false`
+
+- 这里我们测试了" myVariable 是否等于 3"。这里返回了 false ，因为它等于 3。
+
+  `var myVariable = 3;`
+  `myVariable !== 3;    // false`   
+
+
+
+
 
