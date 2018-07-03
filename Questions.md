@@ -5,4 +5,22 @@
 ### 3、字面量
 ### 4、在字符串中使用的特殊字符--转义字符
 
-#### fff
+# 常用：
+### `querySelector`、`addEventListener`、`textContent`
+`<button>Start machine</button>`
+`<p>The machine is stopped.</p>`
+
+`var btn = document.querySelector('button');`
+`var txt = document.querySelector('p');`
+
+`btn.addEventListener('click', updateBtn);`
+
+`function updateBtn() {`
+  `if (btn.textContent === 'Start machine') {`
+    `btn.textContent = 'Stop machine';`
+    `txt.textContent = 'The machine has started!';`
+  `} else {`
+    `btn.textContent = 'Start machine';`
+    `txt.textContent = 'The machine is stopped.';`
+  `}`
+`}`
