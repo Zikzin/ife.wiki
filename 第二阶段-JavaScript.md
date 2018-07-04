@@ -317,9 +317,67 @@
 - 需要两个参数 - 要被替换下的字符串和要被替换上的字符串
 - 注意，想要真正更新browserType变量的值反应在真实程序里，您需要设置变量的值等于刚才的操作结果；它不会自动更新子串的值。所以事实上你需要这样写：`browserType = browserType.replace('moz','van');`。
 
+## 十一、数组
+- 可以将数组中的任何项目存储在数组中 - 字符串，数字，对象，另一个变量，甚至另一个数组，也可以混合和匹配项目类型。
+- `var random = ['tree', 795, [0, 1, 2]];`
+### 1、访问和修改数组项
+- 使用括号表示法访问数组中的各个项目，方式与访问字符串中的字母相同
 
+`var shopping = ['bread', 'milk', 'cheese', 'hummus', 'noodles'];`
+`shopping;`
+`shopping[0]; // returns "bread"`
 
+- 还可以通过简单地向单个数组项提供新值来修改数组中的项目。
 
+`shopping[0] = 'tahini';`
+`shopping;`
+`// shopping will now return [ "tahini", "milk", "cheese", "hummus", "noodles" ]`
+
+- 请注意，数组中的数组称为多维数组。 您可以通过将两组方括号链接在一起来访问数组内的另一个数组。
+  - 例如，要访问数组中的一个作为随机数组内的第三个项目的内容.
+  - `var random = ['tree', 795, [0, 1, 2]];`
+     `random[2][2]; // return 2(访问数组中的第三个项目，然后再访问第三个项目中的第三个项目)`
+
+### 2、字符串和数组之间的转换 
+
+- `split()`:会看到一个包含在一个长长的字符串中的原始数据，您可能希望将有用的项目分成更有用的表单,然后对它们进行处理，例如将它们显示在数据表中。在其最简单的形式中，这需要一个参数，您要将字符串分隔的字符，并返回分隔符之间的子串，作为数组中的项
+`var myData = 'Manchester,London,Liverpool,Birmingham,Leeds,Carlisle';`
+`var myArray = myData.split(','); // 用每个逗号分隔它 return: Manchester,London,Liverpool,Birmingham,Leeds,Carlisle`
+`myArray;`
+` myArray[0]; // the first item in the array`
+`myArray[myArray.length-1]; // the last item in the array`
+
+- 也可以使用`join()`方法进行相反的操作
+
+`var myNewString = myArray.join(','); return: Manchester,London,Liverpool,Birmingham,Leeds,Carlisle`
+`myNewString;`
+
+- 数组转换为字符串:`toString()`
+  - ` toString（）`可以比`join（）`更简单，因为它不需要一个参数，但更有限制。 使用join（）可以指定不同的分隔符
+
+### 3、添加和删除数组项
+- `push（）` ：需要添加一个或多个要添加到数组末尾的项目
+
+`myArray.push('Cardiff');`
+`myArray;`
+`myArray.push('Bradford', 'Brighton');`
+`myArray;`
+`var newLength = myArray.push('Bristol');`
+
+- 数组中删除最后一个项目就像在其上运行`pop（）`一样简单
+` myArray.pop();`
+`var removedItem = myArray.pop();`
+
+- `unshift()`和`shift(`)以完全相同的方式工作，只是它们分别作用于数组的开始处，而不是结尾处。
+ - `unshift()`: 在数组的开始增加一个元素
+ - `shift()`: 删除数组的第一个元素
+
+`myArray.unshift('Edinburgh');`
+`myArray;`
+
+`var removedItem = myArray.shift();`
+`myArray;`
+`removedItem;`
 
 
 
