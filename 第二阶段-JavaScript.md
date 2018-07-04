@@ -285,6 +285,40 @@
   `var myVariable = 3;`
   `myVariable !== 3;    // false`   
 
+## 十、字符串
+### 1、检索特定字符串字符
+- 可以使用方括号符号返回字符串中的任何字符：如： `var browserType = 'mozilla';  browserType[0]; // m`
+- 检索任何字符串的最后一个字符: `browserType[browserType.length-1];`
+
+### 2、在字符串中查找子字符串并提取它
+- `browserType.indexOf('zilla');  // 2`
+- `browserType.indexOf('vanilla');  // -1(在主字符串中找不到子字符串)`
+- 使用它来查找不包含子串“mozilla”的所有字符串实例，或者如果使用否定运算符，请执行以下操作
+  
+   `if(browserType.indexOf('mozilla') !== -1) {`
+     `// do stuff with the string`
+   `}`
+
+- 当你知道字符串中的子字符串开始的位置，以及想要结束的字符时，slice()可以用来提取它。第一个参数是开始提取的字符位置，第二个参数是提取的最后一个字符后一位置
+  
+  `browserType.slice(0,3); // moz`
+
+- 在某个字符之后提取字符串中的所有剩余字符，则不必包含第二个参数，而只需要包含要从中提取的字符位置 字符串中的其余字符
+
+  `browserType.slice(2);  // zilla`
+
+### 3、转换大小写
+`var radData = 'My NaMe Is MuD';`
+`radData.toLowerCase();  // 转换成小写`
+`radData.toUpperCase();  // 转换成大写`
+
+### 4、替换字符串的某部分
+- 使用replace()方法将字符串中的一个子字符串替换为另一个子字符串
+- 需要两个参数 - 要被替换下的字符串和要被替换上的字符串
+- 注意，想要真正更新browserType变量的值反应在真实程序里，您需要设置变量的值等于刚才的操作结果；它不会自动更新子串的值。所以事实上你需要这样写：`browserType = browserType.replace('moz','van');`。
+
+
+
 
 
 
