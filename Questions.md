@@ -5,6 +5,8 @@
 ### 3、字面量
 ### 4、在字符串中使用的特殊字符--转义字符
 ### 5、循环：break、continue、while、do...while
+### 6、innerHTML和textContent的区别
+
 
 # 常用：
 ### `querySelector`、`addEventListener`、`textContent`
