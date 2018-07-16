@@ -385,5 +385,376 @@
 `myArray;`
 `removedItem;`
 
+## 十二、条件语句
+### 1、`if ... else` 语句
+`if (condition) {`
+  `code to run if condition is true`
+`} else {`
+  `run some other code instead`
+`}`
+- 要测试的条件，放到括号里（通常是“这个值大于另一个值吗”或者“这个值存在吗”）。这个条件会利用比较运算符进行比较，并且返回true或者
+false。
+- 如果（if）条件（condition）返回true，运行代码A，否则（else）运行代码B
+- 注意：你不一定需要else和第二个花括号——下面的代码也是符合语法规则的：
+`if (condition) {`
+  `code to run if condition is true`
+`}`
+
+`run some other code`
+  - 不过，这里你需要注意——在这种情况下，第二段代码不被条件语句控制，所以它总会运行，不管条件返回的是true还是false。这不一定是一件坏事，但这可能不是你想要的——你经常只想要运行一段代码或者另一段，而不是两个都运行。
+
+### 2、比较运算符
+- === and !== — 判断一个值是否严格等于，或不等于另一个。
+- < and > — 判断一个值是否小于，或大于另一个。
+- <= and >= — 判断一个值是否小于或等于，或者大于或等于另一个。
+
+- 我们想特别提到测试布尔值（true / false），和一个通用模式，你会频繁遇到它，任何不是 false, undefined, null, 0, NaN 的值，或一个空字符串（''）在作为条件语句进行测试时实际返回true，因此您可以简单地使用变量名称来测试它是否为真，甚至是否存在（即它不是未定义的）。例如: 
+
+- `var cheese = 'Cheddar';`
+`if (cheese) {`
+  `console.log('Yay! Cheese available for making cheese on toast.');`
+`} else {`
+  `console.log('No cheese on toast for you today.');`
+`}`
+
+
+- `var shoppingDone = false;`
+`if (shoppingDone) { // don't need to explicitly specify '=== true'`
+  `var childsAllowance = 10;`
+`} else {`
+  `var childsAllowance = 5;`
+`}`
+
+### 3、嵌套`if ... else`
+- `if (choice === 'sunny') {`
+  `if (temperature < 86) {`
+    `para.textContent = 'It is ' + temperature + ' degrees outside — nice and sunny. Let\'s go out to the beach, or the park, and get an ice cream.';`
+  `} else if (temperature >= 86) {`
+    `para.textContent = 'It is ' + temperature + ' degrees outside — REALLY HOT! If you want to go outside, make sure to put some suncream on.';`
+  `}`
+`}`
+
+### 4、逻辑运算符：AND，OR和NOT
+- 如果要测试多个条件，而不需要编写嵌套if ... else语句，逻辑运算符可以帮助您。当在条件下使用时，前两个执行以下操作：
+- `&&` — 逻辑与; 使得并列两个或者更多的表达式成为可能，只有当这些表达式每一个都返回true时，整个表达式才会返回true.
+- `||` — 逻辑或; 当两个或者更多表达式当中的任何一个返回 true 则整个表达式将会返回 true.
+- `if (choice === 'sunny' && temperature < 86) {`
+  `para.textContent = 'It is ' + temperature + ' degrees outside — nice and sunny. Let\'s go out to the beach, or the park, and get an ice cream.';`
+`} else if (choice === 'sunny' && temperature >= 86) {`
+  `para.textContent = 'It is ' + temperature + ' degrees outside — REALLY HOT! If you want to go outside, make sure to put some suncream on.';`
+`}`
+
+- 让我们快速看一个OR的例子：
+`if (iceCreamVanOutside || houseStatus === 'on fire') {`
+  `console.log('You should leave the house quickly.');`
+`} else {`
+  `console.log('Probably should just stay in then.');`
+`}`
+
+- 逻辑运算符的最后一个, NOT, 用 ! 运算符表示, 可以用于对一个表达式取否. 让我们把NOT结合上一个例子里的OR看看:
+`if (!(iceCreamVanOutside || houseStatus === 'on fire')) {`
+  `console.log('Probably should just stay in then.');`
+`} else {`
+  `console.log('You should leave the house quickly.');`
+`}`
+  - 在这一段代码中，如果OR所在的语句返回 true，则NOT运算符将会将其取否，于是整个表达式的返回值将会是false。
+
+- 您可以在任何结构中随意合并很多个逻辑表达式。接下来的例子将会只在OR两边的语句同时返回true时才会执行代码，这也就意味着整个AND语句将会返回true：
+`if ((x === 5 || y > 3 || z <= 10) && (loggedIn || userName === 'Steve')) {`
+  `// run the code`
+`}`
+
+- 在条件语句中运用OR逻辑运算符最常见的错误是尝试声明变量后，仅检查该变量一次的情况下赋予很多个都会返回true的值，不同的值之间用 || (OR)运算符分隔。比如：
+  - 错误演示：
+`if (x === 5 || 7 || 10 || 20) {`
+  `// run my code`
+`}`
+  - 在这个例子里 if(...) 里的条件总为真，因为 7 (或者其它非零的数) 的值总是为真. 这个条件实际意思是 "如果x等于5, 或者7为真 — 它总是成立的". 这不是我们想要的逻辑，为了 让它正常工作你必须指定每个OR表达式两边都是完整的检查:
+
+` if (x === 5 || x === 7 || x === 10 ||x === 20) {`
+  `// run my code`
+`}`
+
+### 5、switch语句
+`switch (expression) {`
+  `case choice1:`
+    `run this code`
+    `break;`
+
+  `case choice2:`
+    `run this code instead`
+    `break;`
+    
+  `// include as many cases as you like`
+
+  `default:`
+    `actually, just run this code`
+`}`
+
+### 6、三元运算符
+- 用于测试一个条件，并返回一个值/表达，如果它是true，另一个是false-这种情况下是有用的，并且可以占用比if...else块较少的代码块。如果你只有两个通过true/ false条件选择。
+`( condition ) ? run this code : run this code instead`
+`var greeting = ( isBirthday ) ? 'Happy birthday Mrs. Smith — we hope you have a great day!' : 'Good morning Mrs. Smith.';`
+ - 在这里我们有一个变量叫做isBirthday- 如果它是true，我们给客人一个生日快乐的消息; 如果不是，我们给她标准的每日问候。
+
+- 你不需要用三元运算符设置变量值; 你也可以运行任何你喜欢的函数或代码行。以下实例显示了一个简单的主题选择器，其中该站点的样式应用了三元运算符。
+`<label for="theme">Select theme: </label>`
+`<select id="theme">`
+  `<option value="white">White</option>`
+  `<option value="black">Black</option>`
+`</select>`
+
+`<h1>This is my website</h1>`
+`var select = document.querySelector('select');`
+`var html = document.querySelector('html');`
+`document.body.style.padding = '10px';`
+
+`function update(bgColor, textColor) {`
+  `html.style.backgroundColor = bgColor;`
+  `html.style.color = textColor;`
+`}`
+
+`select.onchange = function() {`
+  `( select.value === 'black' ) ? update('black','white') : update('white','black');`
+`}`
+   - 如果这返回true，我们运行update()带有黑色和白色参数的函数，这意味着我们最终得到黑色的背景颜色和白色的文字颜色。如果返回false，我们运行update()带有白色和黑色参数的函数，这意味着站点颜色被反转。
+
+### 7、 一个简单的日历
+      `<div class="output" style="height: 500px;overflow: auto;">`
+            `<label for="month">Select month: </label>`
+            `<select id="month">`
+                `<option value="January">January</option>`
+                `<option value="February">February</option>`
+                `<option value="March">March</option>`
+                `<option value="April">April</option>`
+                `<option value="May">May</option>`
+                `<option value="June">June</option>`
+                `<option value="July">July</option>`
+                `<option value="August">August</option>`
+                `<option value="September">September</option>`
+                `<option value="October">October</option>`
+                `<option value="November">November</option>`
+                `<option value="December">December</option>`
+            `</select>`
+
+            `<h1></h1>`
+
+            `<ul></ul>`
+        `</div>`
+        
+        `<script type="text/javascript">`
+            `var select = document.querySelector('select');`
+            `var list = document.querySelector('ul');`
+            `var h1 = document.querySelector('h1');`
+
+            `select.onchange = function(){`
+                `var choice = select.value;`
+                `var days = 31;`
+                `if(choice === 'February'){`
+                    `days = 28;`
+                `} else if(choice === 'April' ||  choice === 'June' || choice === 'September'|| choice === 'November'){`
+                    `days = 30;`
+                `}`
+                `createCalendar(days, choice);`
+            `}`
+
+            `function createCalendar(days, choice){`
+                `list.innerHTML = '';`
+                `h1.textContent = choice;`
+                `for(var i = 1; i <= days; i++){`
+                    `var listItem = document.createElement('li');`
+                    `listItem.textContent = i;`
+                    `list.appendChild(listItem);`
+                `}`
+            `};`
+            `createCalendar(31,'January');`
+        `</script>`
+
+## 十三、循环
+### 1、`for (initializer; exit-condition; final-expression) {`
+  `// code to run`
+`}`
+
+`var cats = ['Bill', 'Jeff', 'Pete', 'Biggles', 'Jasmin'];`
+`var info = 'My cats are called ';`
+`var para = document.querySelector('p');`
+
+`for (var i = 0; i < cats.length; i++) {`
+  `info += cats[i] + ', ';`
+`}`
+
+`para.textContent = info;`
+ - 输出：`My cats are called Bill, Jeff, Pete, Biggles, Jasmin,`
+ - 理想情况下，我们想改变最后循环迭代中的连接，以便在句子末尾没有逗号。
+  `for (var i = 0; i < cats.length; i++) {`
+     `if (i === cats.length - 1) {`
+         `info += 'and ' + cats[i] + '.';`
+     `} else {`
+         `info += cats[i] + ', ';`
+     `}`
+  `}`
+
+### 2、使用break退出循环
+- 如果要在所有迭代完成之前退出循环，可以使用break语句。
+`<label for="search">Search by contact name: </label>`
+`<input id="search" type="text">`
+`<button>Search</button>`
+
+`<p></p>`
+` var contacts = ['Chris:2232322', 'Sarah:3453456', 'Bill:7654322', 'Mary:9998769', 'Dianne:9384975'];`
+    `var para = document.querySelector('p');`
+    `var input = document.querySelector('input');`
+    `var btn = document.querySelector('button');`
+
+    `btn.addEventListener('click',function(){`
+        `// 我们将输入的值输入到一个名为searchName的变量中，然后清空文本输入并重新对准它，准备进行下一个搜索`
+        `var searchName = input.value;`
+        `input.value = '';`
+        `input.focus();`
+
+        `for( var i = 0; i < contacts.length; i++){`
+            `// 将当前联系人（contacts [i]）拆分为冒号字符，并将生成的两个值存储在名为splitContact的数组中`
+            `var splitContact = contacts[i].split(':');`
+            `// 使用条件语句来测试splitContact [0]（联系人姓名）是否等于输入的searchName。 如果是，我们在段落中输入一个字符串来报告联系人的号码，并使用break来结束循环`
+            `// 在(contacts.length-1) 迭代后，如果联系人姓名与输入的搜索不符，则段落文本设置为“未找到联系人”，循环继续迭代。`
+            `if(splitContact[0] === searchName){`
+                `para.textContent = splitContact[0] + '\'s number is ' + splitContact[1] + '.';`
+                `break;`
+            `} else {`
+                `para.textContent = 'Contact not found.';`
+            `}`
+        `}`
+
+    `}) `
+
+### 3、使用continue跳过迭代
+`    var para = document.querySelector('p');`
+    `var input = document.querySelector('input');`
+    `var btn = document.querySelector('button');`
+
+    `var num  = input.value;`
+
+    `for(var i = 1; i <= num; i++){`
+        `var sqRoot = Math.sqrt(i); `
+        `// 用Math.sqrt(i)找到每个数字的平方根,然后通过测试平方根是否是一个整数，当它被四舍五入到最接近的整数时，它是否与自身相同（这是Math.floor(...)对传递的数字是什么）`
+        `if( Math.floor(sqRoot) !== sqRoot){`
+            `continue;`
+        `}`
+    `// 如果平方根和四舍五入的平方根不相等（!==），则表示平方根不是整数，因此我们对此不感兴趣。 在这种情况下，我们使用continue语句跳过下一个循环迭代，而不在任何地方记录该数字。`
+         `para.textContent += i + ' ';`
+        `// 如果平方根是一个整数，我们完全跳过if块，所以continue语句不被执行; 相反，我们将当前i值加上一个空格连接到段落内容的末尾`
+    `}`
+
+### 4、while语句和do ... while语句
+- while循环
+-`initializer`
+`while (exit-condition) {`
+  `// code to run`
+
+  `final-expression`
+`}`
+
+
+-`var i = 0;`
+
+`while (i < cats.length) {`
+  `if (i === cats.length - 1) {`
+    `info += 'and ' + cats[i] + '.';`
+  `} else {`
+    `info += cats[i] + ', ';`
+  `}`
+
+  `i++;`
+`}`
+
+- do...while循环非常类似但在while后提供了终止条件：
+-`initializer`
+`do {`
+  `// code to run`
+
+  `final-expression`
+`} while (exit-condition)`
+
+-`var i = 0;`
+
+
+`do {`
+  `if (i === cats.length - 1) {`
+    `info += 'and ' + cats[i] + '.';`
+  `} else {`
+    `info += cats[i] + ', ';`
+  `}`
+
+  `i++;`
+`} while (i < cats.length);`
+
+### 5、启动倒计时
+` // 方法一：`
+            `// var i = 10;   // 初始化`
+            `// while ( i >= 0){   // 退出条件`
+            `//     var para = document.createElement('p');  `
+        
+            `//     if( i === 10 ){`
+            `//        para.textContent = 'Countdown' + i;`
+
+            `//     } else if( i === 0 ){`
+            `//         para.textContent = 'Blast off！';`
+            `//     } else{`
+            `//         para.textContent = i;`
+            `//     }`
+            `//     output.appendChild(para);`
+            `//     i--;  `
+            `//     // 在循环中的代码运行（迭代已经完成）之后，运行最后的条件，这只有在尚未达到退出条件时才会发生`
+            `// }`
+           
+           `// 方法二：`
+            `// for(var i = 10; i >= 0; i--){`
+            `//     var para = document.createElement('p');  `
+            `//     if( i === 10){`
+            `//         para.textContent = 'Countdown' + i;`
+            `//     }else if( i === 0 ){`
+            `//         para.textContent = 'Blast off！';`
+            `//     } else{`
+            `//         para.textContent = i;`
+            `//     }`
+            `//     output.appendChild(para);`
+            `// }`
+            
+
+            `// 方法三：`
+            `var i = 10;`
+            `do {  `
+            `// 花括号中的代码总是在检查之前运行一次，以查看是否应该再次执行（在while和for中，检查首先出现，因此代码可能永远不会执行）。`
+                `var para = document.createElement('p');  `
+                `if( i === 10){`
+                    `para.textContent = 'Countdown' + i;`
+                `}else if( i === 0 ){`
+                    `para.textContent = 'Blast off！';`
+                `} else{`
+                    `para.textContent = i;`
+                `}`
+                `output.appendChild(para);`
+                `i--;`
+            `} while( i >= 0 );`
+
+### 6、填写来宾列表
+`      var people = ['Chris', 'Anne', 'Colin', 'Terri', 'Phil', 'Lola', 'Sam', 'Kay', 'Bruce'];`
+            `var admitted = document.querySelector('.admitted');`
+            `var refused = document.querySelector('.refused');`
+            `admitted.textContent = 'Admit: ';`
+            `refused.textContent = 'Refused: ';`
+
+            `var i = 0;`
+            `while( i < people.length){`
+                `if( people[i] === 'Phil' || people[i] === 'Lola'){`
+                    `refused.textContent += people[i] + ', ';`
+                `} else {`
+                    `admitted.textContent += people[i] + ', ';`
+                `}`
+                `i++;`
+            `}`
+
+            `refused.textContent = refused.textContent.slice(0,refused.textContent.length-2) + '.';`
+            `admitted.textContent = admitted.textContent.slice(0,admitted.textContent.length-2) + '.';`
 
 
