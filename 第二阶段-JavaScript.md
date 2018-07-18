@@ -757,4 +757,137 @@ false。
             `refused.textContent = refused.textContent.slice(0,refused.textContent.length-2) + '.';`
             `admitted.textContent = admitted.textContent.slice(0,admitted.textContent.length-2) + '.';`
 
+## 十四、函数
+### 1、浏览器内置函数
+- JavaScript有许多内置的函数，可以让您做很多有用的事情，而无需自己编写所有的代码。事实上, 许多你调用（运行或者执行的专业词语）浏览器内置函数时调用的代码并不是使用JavaScript来编写——大多数调用浏览器后台的函数的代码，是使用像C++这样更低级的系统语言编写的，而不是像JavaScript这样的web编程语言。
+### 2、函数与方法
+- 严格说来，内置浏览器函数并不是函数——它们是方法。函数和方法在很大程度上是可互换的.
+- 二者区别在于方法是在对象内定义的函数。内置浏览器功能（方法）和变量（称为属性）存储在结构化对象内，以使代码更加高效，易于处理。
+### 3、自定义函数
+- 自定义名称后面都带有括号，那么您使用的是自定义函数.
+
+`function draw() {`
+  `ctx.clearRect(0,0,WIDTH,HEIGHT);`
+  `for (var i = 0; i < 100; i++) {`
+    `ctx.beginPath();`
+    `ctx.fillStyle = 'rgba(255,0,0,0.5)';`
+    `ctx.arc(random(WIDTH), random(HEIGHT), random(50), 0, 2 * Math.PI);`
+    `ctx.fill();`
+  `}`
+`}`
+  - 该函数在<canvas>元素中绘制100个随机圆。每次我们想要这样做，我们可以使用这个函数来调用这个功能
+  `draw();`
+- 函数可以从内部函数调用其他函数。
+  - 以上函数例如调用random()函数三次，由以下代码定义：
+  - `function random(number) {`
+        `return Math.floor(Math.random()*number);`
+    `}`
+  - 我们需要这个函数，因为浏览器的内置Math.random（）函数只生成一个0到1之间的随机十进制数。我们想要一个0到一个指定数字之间的随机整数。
+### 4、调用函数
+- 通过将函数名包含在代码的某个地方，后跟圆括号来完成的
+`function myFunction() {`
+  `alert('hello');`
+`}`
+
+`myFunction()`
+`// calls the function once`
+### 5、匿名函数
+- 没有函数名，不会自己做任何事情，通常使用匿名函数以及事件处理程序。
+- 例如，如果单击相关按钮，以下操作将在函数内运行代码：
+  `var myButton = document.querySelector('button');`
+
+  `myButton.onclick = function() {`
+     `alert('hello');`
+  `}`
+- 还可以将匿名函数分配为变量的值。
+`var myGreeting = function() {`
+  `alert('hello');`
+`}`
+`myGreeting();`
+- 有效地给变量一个名字;还可以将该函数分配为多个变量的值，例如：
+`var anotherGreeting = function() {`
+  `alert('hello');`
+`}`
+`anotherGreeting();`
+  - 但这只会令人费解，所以不要这样做！创建功能时，最好只要坚持下列形式：
+`function myGreeting() {`
+  `alert('hello');`
+`}`
+- 您将主要使用匿名函数来运行负载的代码以响应事件触发（如点击按钮） - 使用事件处理程序。再次，这看起来像这样：
+`myButton.onclick = function() {`
+  `alert('hello');`
+  `// I can put as much code`
+  `// inside here as I want`
+`}`
+- 匿名函数也称为函数表达式。函数表达式与函数声明有一些区别。函数声明会进行声明提升（declaration hoisting），而函数表达式不会。
+
+### 6、函数参数
+- 一些函数需要在调用它们时指定参数 - 这些值需要包含在函数括号内，它需要正确地完成其工作。
+- 参数有时称为参数，属性（properties）或甚至属性（attributes）
+  - 例如，浏览器的内置Math.random（）函数不需要任何参数。当被调用时，它总是返回0到1之间的随机数：
+  `var myNumber = Math.random();`
+
+  - 浏览器的内置字符串replace（）函数需要两个参数：在主字符串中查找的子字符串，以及用以下替换该字符串的子字符串：
+  `var myText = 'I am a string';`
+  `var newString = myText.replace('string', 'sausage');`
+
+- 当您需要指定多个参数时，它们以逗号分隔。
+- 还应该注意，有时参数是可选的 - 您不必指定它们。如果没有，该功能一般会采用某种默认行为。作为示例，数组join（）函数的参数是可选的：
+
+`var myArray = ['I', 'love', 'chocolate', 'frogs'];`
+`var madeAString = myArray.join(' ');`
+`// returns 'I love chocolate frogs'`
+`var madeAString = myArray.join();`
+`// returns 'I,love,chocolate,frogs'`
+
+- 如果没有包含参数来指定加入/分隔符，默认情况下会使用逗号
+
+### 7、函数作用域（scope）和冲突
+- 创建一个函数时，函数内定义的变量和其他东西都在它们自己的单独的范围内, 意味着它们被锁在自己独立的隔间中, 不能从函数外代码其它函数内访问。
+- 所有函数的最外层被称为全局作用域。 在全局作用域内定义的值可以在任意地方访问。
+
+### 8、函数内部的函数
+`function myBigFunction() {`
+  `var myValue;`
+
+  `subFunction1();`
+  `subFunction2();`
+  `subFunction3();`
+`}`
+
+`function subFunction1() {`
+  `console.log(myValue);`
+`}`
+
+`function subFunction2() {`
+  `console.log(myValue);`
+`}`
+
+`function subFunction3() {`
+  `console.log(myValue);`
+`}`
+- 只需确保在函数内使用的值正确的范围. 上面的例子会抛出一个错误ReferenceError：MyValue没有被定义，因为myValue变量与函数调用的范围相同, 函数定义内没有定义 - 调用函数时运行的实际代码。为了使这个工作，你必须将值作为参数传递给函数，如下所示：
+`function myBigFunction() {`
+  `var myValue = 1;`
+      
+  `subFunction1(myValue);`
+  `subFunction2(myValue);`
+  `subFunction3(myValue);`
+`}`
+
+`function subFunction1(value) {`
+  `console.log(value);`
+`}`
+
+`function subFunction2(value) {`
+  `console.log(value);`
+`}`
+
+`function subFunction3(value) {`
+  `console.log(value);`
+`}`
+
+### 9、函数返回值
+- 
+
 
