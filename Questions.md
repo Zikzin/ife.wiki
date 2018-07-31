@@ -7,6 +7,9 @@
 ### 5、循环：break、continue、while、do...while
 ### 6、innerHTML和textContent的区别
 ### 7、join()函数
+### 8、构建函数跟普通函数的区别
+
+
 
 # 常用：
 ### `querySelector`、`addEventListener`、`textContent`
