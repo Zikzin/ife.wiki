@@ -25,11 +25,17 @@
 - JavaScript 用一种称为**构建函数**的特殊函数来定义对象和它们的特征。
 
 ## 一个简单的例子
+
 `function Person(name) {`
+
   `this.name = name;`
+
   `this.greeting = function() {`
+
     `alert('Hi! I\'m ' + this.name + '.');`
+
   `};`
+
 `}`
 
 
