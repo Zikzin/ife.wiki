@@ -278,7 +278,278 @@
 - 方式二：使用构造函数
 
 ## 方式三：Object()构造函数
+- 首先, 您能使用Object()构造函数来创建一个新对象。 是的， 一般对象都有构造函数，它创建了一个空的对象。
+### 1、尝试在您浏览器中的Javascript控制台中输入以下代码：
 
+`var person1 = new Object();`
+
+### 2、这样就在person1变量中存储了一个空对象。然后, 可以根据需要, 使用点或括号表示法向此对象添加属性和方法；试试这个例子：
+
+`person1.name = 'Chris';`
+
+`person1['age'] = 38;`
+
+`person1.greeting = function() {`
+
+  `alert('Hi! I\'m ' + this.name + '.');`
+
+`}`
+
+### 3、还可以将对象文本传递给Object() 构造函数作为参数， 以便用属性/方法填充它。请尝试以下操作：
+
+`var person1 = new Object({`
+
+  `name : 'Chris',`
+
+  `age : 38,`
+
+  `greeting : function() {`
+
+    `alert('Hi! I\'m ' + this.name + '.');`
+
+  `}`
+
+`});`
+
+
+## 方式四：使用create()方法
+- JavaScript有个内嵌的方法create(), 它允许您基于现有对象创建新的对象实例。
+### 1、在 JavaScript 控制台中尝试此操作：
+
+`var person2 = Object.create(person1);`
+
+### 2、现在尝试这个：
+
+`person2.name`
+
+`person2.greeting()`
+
+- person2是基于person1创建的，具有相同的属性和方法，这非常有用， 因为它允许您创建新的对象实例而无需定义构造函数。
+- 缺点是比起构造函数，浏览器在更晚的时候才支持create()方法（IE9,  IE8 或甚至以前相比）， 加上一些人认为构造函数让您的代码看上去更整洁 —— 您可以在一个地方创建您的构造函数， 然后根据需要创建实例， 这让您能很清楚地知道它们来自哪里。
+- 但是, 如果您不太担心对旧浏览器的支持， 并且您只需要一个对象的一些副本， 那么创建一个构造函数可能会让您的代码显得过度繁杂。这取决于您的个人爱好。有些人发现create() 更容易理解和使用。
+
+
+# 对象原型
+- 通过原型这种机制，JavaScript 中的对象从其他对象继承功能特性；这种继承机制与经典的面向对象编程语言的继承机制不同。本文将探讨这些差别，解释原型链如何工作，并了解如何通过 prototype 属性向已有的构造器添加方法。
+- 理解 JavaScript 对象原型
+- 原型链如何工作
+- 如何向 prototype 属性添加新的方法。
+
+## 一、基于原型的语言？
+- JavaScript 常被描述为一种**基于原型的语言** (prototype-based language)——每个对象拥有一个**原型对象**，对象以其原型为模板、从原型继承方法和属性。
+- 原型对象也可能拥有原型，并从中继承方法和属性，一层一层、以此类推。这种关系常被称为**原型链** (prototype chain)，它解释了为何一个对象会拥有定义在其他对象中的属性和方法。
+- 准确地说，这些属性和方法定义在Object的构造器函数(constructor functions)之上的prototype属性上，而非对象实例本身。
+- 在传统的 OOP 中，首先定义“类”，此后创建对象实例时，类中定义的所有属性和方法都被复制到实例中。在 JavaScript 中并不如此复制——而是在对象实例和它的构造器之间建立一个链接（它是__proto__属性，是从构造函数的prototype属性派生的），之后通过上溯原型链，在构造器中找到这些属性和方法。
+- **注意**: 理解对象的原型（可以通过Object.getPrototypeOf(obj)或者已被弃用的__proto__属性获得）与构造函数的prototype属性之间的区别是很重要的。前者是每个实例上都有的属性，后者是构造函数的属性。也就是说，Object.getPrototypeOf(new Foobar())和Foobar.prototype指向着同一个对象。
+
+## 二、使用Javascript中的原型
+
+- 在javascript中，函数可以有属性。每个函数都有一个特殊的属性叫作原型（prototype）。在控制台，复制粘贴下面的JavaScript代码，然后按回车来运行.。
+
+`function doSomething(){};`
+
+`console.log( doSomething.prototype );`
+
+`// It does not matter how you declare the function, a`
+
+`//  function in javascript will always have a default`
+
+`//  prototype property.`
+
+`var doSomething = function(){};`
+
+`console.log( doSomething.prototype );`
+
+- 正如上面所看到的, doSomething 函数有一个默认的原型属性，它在控制台上面呈现了出来. 运行这段代码之后，控制台上面应该出现了像这样的一个对象.
+
+`{`
+
+    `constructor: ƒ doSomething(),`
+
+    `__proto__: {`
+
+        `constructor: ƒ Object(),`
+
+        `hasOwnProperty: ƒ hasOwnProperty(),`
+
+        `isPrototypeOf: ƒ isPrototypeOf(),`
+
+        `propertyIsEnumerable: ƒ propertyIsEnumerable(),`
+
+        `toLocaleString: ƒ toLocaleString(),`
+
+        `toString: ƒ toString(),`
+
+        `valueOf: ƒ valueOf()`
+
+    `}`
+
+`}`
+
+- 现在，我们可以添加一些属性到 doSomething 的原型上面，如下所示.
+
+`function doSomething(){}`
+
+`doSomething.prototype.foo = "bar";`
+
+`console.log( doSomething.prototype );`
+
+
+- 结果:
+
+`{`
+
+    `foo: "bar",`
+
+    `constructor: ƒ doSomething(),`
+
+    `__proto__: {`
+
+        `constructor: ƒ Object(),`
+
+        `hasOwnProperty: ƒ hasOwnProperty(),`
+
+        `isPrototypeOf: ƒ isPrototypeOf(),`
+
+        `propertyIsEnumerable: ƒ propertyIsEnumerable(),`
+
+        `toLocaleString: ƒ toLocaleString(),`
+
+        `toString: ƒ toString(),`
+
+        `valueOf: ƒ valueOf()`
+
+    `}`
+
+`}`
+
+- 然后，我们可以使用 new 运算符来在现在的这个原型基础之上，创建一个 doSomething 的实例。正确使用 new 运算符的方法就是在正常调用函数时，在函数名的前面加上一个 new 前缀. 通过这种方法，在调用函数前加一个 new ，它就会返回一个这个函数的实例化对象. 然后，就可以在这个对象上面添加一些属性
+
+`function doSomething(){}`
+
+`doSomething.prototype.foo = "bar"; // add a property onto the prototype`
+
+`var doSomeInstancing = new doSomething();`
+
+`doSomeInstancing.prop = "some value"; // add a property onto the object`
+
+`console.log( doSomeInstancing );`
+
+- 结果：
+
+`{`
+
+    `prop: "some value",`
+
+    `__proto__: {`
+
+        `foo: "bar",`
+
+        `constructor: ƒ doSomething(),`
+
+        `__proto__: {`
+
+            `constructor: ƒ Object(),`
+
+            `hasOwnProperty: ƒ hasOwnProperty(),`
+
+            `isPrototypeOf: ƒ isPrototypeOf(),`
+
+            `propertyIsEnumerable: ƒ propertyIsEnumerable(),`
+
+            `toLocaleString: ƒ toLocaleString(),`
+
+            `toString: ƒ toString(),`
+
+            `valueOf: ƒ valueOf()`
+
+        `}`
+
+    `}`
+
+`}`
+
+
+- 就像上面看到的, doSomeInstancing 的 __proto__ 属性就是doSomething.prototype.
+- 但是这又有什么用呢? 好吧,当你访问 doSomeInstancing 的一个属性, 浏览器首先查找 doSomeInstancing 是否有这个属性.
+- 如果 doSomeInstancing 没有这个属性, 然后浏览器就会在 doSomeInstancing 的 __proto__ 中查找这个属性(也就是 doSomething.prototype)
+- 如果 doSomeInstancing 的 __proto__ 有这个属性, 那么 doSomeInstancing 的 __proto__ 上的这个属性就会被使用.
+- 否则, 如果 doSomeInstancing 的 __proto__ 没有这个属性, 浏览器就会去查找 doSomeInstancing 的 __proto__ 的 __proto__ ，看它是否有这个属性.
+- 默认情况下, 所有函数的原型属性的 __proto__ 就是 window.Object.prototype.默认情况下, 所有函数的原型属性的 __proto__ 就是 window.Object.prototype.
+-  如果没有在它里面找到这个属性, 然后就会在 doSomeInstancing 的 __proto__ 的 __proto__ 的 __proto__ 里面查找. 
+- 然而这有一个问题: doSomeInstancing 的 __proto__ 的 __proto__ 的 __proto__ 不存在.
+- 最后, 原型链上面的所有的 __proto__ 都被找完了, 浏览器所有已经声明了的 __proto__ 上都不存在这个属性，然后就得出结论，这个属性是 undefined.
+
+`function doSomething(){}`
+
+`doSomething.prototype.foo = "bar";`
+
+`var doSomeInstancing = new doSomething();`
+
+`doSomeInstancing.prop = "some value";`
+
+`console.log("doSomeInstancing.prop:      " + doSomeInstancing.prop);`
+
+`console.log("doSomeInstancing.foo:       " + doSomeInstancing.foo);`
+
+`console.log("doSomething.prop:           " + doSomething.prop);`
+
+`console.log("doSomething.foo:            " + doSomething.foo);`
+
+`console.log("doSomething.prototype.prop: " + doSomething.prototype.prop);`
+
+`console.log("doSomething.prototype.foo:  " + doSomething.prototype.foo);`
+
+- 结果：
+
+`doSomeInstancing.prop:      some value`
+
+`doSomeInstancing.foo:       bar`
+
+`doSomething.prop:           undefined`
+
+`doSomething.foo:            undefined`
+
+`doSomething.prototype.prop: undefined`
+
+`doSomething.prototype.foo:  bar`
+
+
+## 三、理解原型对象
+- 让我们回到 Person() 构造器的例子。本例中我们将定义一个构造器函数：
+
+`function Person(first, last, age, gender, interests) {`
+  
+  `// 属性与方法定义`
+  
+`};`
+
+- 然后创建一个对象实例：
+
+`var person1 = new Person('Bob', 'Smith', 32, 'male', ['music', 'skiing']);`
+
+- 在 JavaScript 控制台输入 "person1."，你会看到，浏览器将根据这个对象的可用的成员名称进行自动补全：
+  - 在这个列表中，你可以看到定义在 person1 的原型对象、即 Person() 构造器中的成员—— name、age、gender、interests、bio、greeting。同时也有一些其他成员—— watch、valueOf 等等——这些成员定义在 Person() 构造器的原型对象、即 Object 之上。展示了原型链的运作机制。
+  - person1 -> Person -> Object
+
+- 那么，调用 person1 的“实际定义在 Object 上”的方法时，会发生什么？比如：`person1.valueOf()`
+  - 这个方法仅仅返回了被调用对象的值。在这个例子中发生了如下过程：
+  - 浏览器首先检查，person1 对象是否具有可用的 valueOf() 方法。
+  - 如果没有，则浏览器检查 person1 对象的原型对象（即 Person构造函数的prototype属性所指向的对象）是否具有可用的 valueof() 方法。
+  - 如果也没有，则浏览器检查 Person() 构造函数的prototype属性所指向的对象的原型对象（即 Object构造函数的prototype属性所指向的对象）是否具有可用的 valueOf() 方法。这里有这个方法，于是该方法被调用。
+
+- **注意**：必须重申，原型链中的方法和属性**没有**被复制到其他对象——它们被访问需要通过前面所说的“原型链”的方式。
+- **注意**：没有官方的方法用于直接访问一个对象的原型对象——原型链中的“连接”被定义在一个内部属性中，在 JavaScript 语言标准中用 [[prototype]] 表示（参见 ECMAScript）。然而，大多数现代浏览器还是提供了一个名为 __proto__ （前后各有2个下划线）的属性，其包含了对象的原型。你可以尝试输入 person1.__proto__ 和 person1.__proto__.__proto__，看看代码中的原型链是什么样的！
+
+## 四、prototype 属性：继承成员被定义的地方
+- 那么，那些继承的属性和方法在哪儿定义呢？如果你查看 Object 参考页，会发现左侧列出许多属性和方法——大大超过我们在 person1 对象中看到的继承成员的数量。某些属性或方法被继承了，而另一些没有——为什么呢？
+- 原因在于，继承的属性和方法是定义在 prototype 属性之上的（你可以称之为子命名空间 (sub namespace) ）——那些以 Object.prototype. 开头的属性，而非仅仅以 Object. 开头的属性。prototype 属性的值是一个对象，我们希望被原型链下游的对象继承的属性和方法，都被储存在其中。
+- 于是 Object.prototype.watch()、Object.prototype.valueOf() 等等成员，适用于任何继承自 Object() 的对象类型，包括使用构造器创建的新的对象实例。
+- Object.is()、Object.keys()，以及其他不在 prototype 对象内的成员，不会被“对象实例”或“继承自 Object() 的对象类型”所继承。这些方法/属性仅能被 Object() 构造器自身使用。
+- **注意**：这看起来很奇怪——构造器本身就是函数，你怎么可能在构造器这个函数中定义一个方法呢？其实函数也是一个对象类型，你可以查阅 Function() 构造器的参考文档以确认这一点。
+  - 你可以检查已有的 prototype 属性。回到先前的例子，在 JavaScript 控制台输入：`Person.prototype`
+  - 输出并不多，毕竟我们没有为自定义构造器的原型定义任何成员。缺省状态下，构造器的 prototype 属性初始为空白。现在尝试：`Object.prototype`
+  - 你会看到 Object 的 prototype 属性上定义了大量的方法；如前所示，继承自 Object 的对象都可以使用这些方法。
 
 
 
