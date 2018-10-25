@@ -542,25 +542,25 @@
 - **注意**：没有官方的方法用于直接访问一个对象的原型对象——原型链中的“连接”被定义在一个内部属性中，在 JavaScript 语言标准中用 [[prototype]] 表示（[参见 ECMAScript](https://developer.mozilla.org/en-US/docs/Glossary/ECMAScript)）。然而，大多数现代浏览器还是提供了一个名为 `__proto__` （前后各有2个下划线）的属性，其包含了对象的原型。你可以尝试输入 `person1.__proto__` 和 `person1.__proto__.__proto__`，看看代码中的原型链是什么样的！
 
 ## 四、prototype 属性：继承成员被定义的地方
-- 那么，那些继承的属性和方法在哪儿定义呢？如果你查看 Object 参考页，会发现左侧列出许多属性和方法——大大超过我们在 person1 对象中看到的继承成员的数量。某些属性或方法被继承了，而另一些没有——为什么呢？
+- 那么，那些继承的属性和方法在哪儿定义呢？如果你查看 [Object](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object) 参考页，会发现左侧列出许多属性和方法——大大超过我们在 person1 对象中看到的继承成员的数量。某些属性或方法被继承了，而另一些没有——为什么呢？
 - 原因在于，继承的属性和方法是定义在 prototype 属性之上的（你可以称之为子命名空间 (sub namespace) ）——那些以 Object.prototype. 开头的属性，而非仅仅以 Object. 开头的属性。prototype 属性的值是一个对象，我们希望被原型链下游的对象继承的属性和方法，都被储存在其中。
-- 于是 Object.prototype.watch()、Object.prototype.valueOf() 等等成员，适用于任何继承自 Object() 的对象类型，包括使用构造器创建的新的对象实例。
-- Object.is()、Object.keys()，以及其他不在 prototype 对象内的成员，不会被“对象实例”或“继承自 Object() 的对象类型”所继承。这些方法/属性仅能被 Object() 构造器自身使用。
-- **注意**：这看起来很奇怪——构造器本身就是函数，你怎么可能在构造器这个函数中定义一个方法呢？其实函数也是一个对象类型，你可以查阅 Function() 构造器的参考文档以确认这一点。
+- 于是 [Object.prototype.watch()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/watch)、[Object.prototype.valueOf()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf) 等等成员，适用于任何继承自 Object() 的对象类型，包括使用构造器创建的新的对象实例。
+- [Object.is()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/is)、Object.keys()，以及其他不在 prototype 对象内的成员，不会被“对象实例”或“继承自 Object() 的对象类型”所继承。这些方法/属性仅能被 Object() 构造器自身使用。
+- **注意**：这看起来很奇怪——构造器本身就是函数，你怎么可能在构造器这个函数中定义一个方法呢？其实函数也是一个对象类型，你可以查阅 [Function()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Function) 构造器的参考文档以确认这一点。
   - 你可以检查已有的 prototype 属性。回到先前的例子，在 JavaScript 控制台输入：`Person.prototype`
   - 输出并不多，毕竟我们没有为自定义构造器的原型定义任何成员。缺省状态下，构造器的 prototype 属性初始为空白。现在尝试：`Object.prototype`
   - 你会看到 Object 的 prototype 属性上定义了大量的方法；如前所示，继承自 Object 的对象都可以使用这些方法。
 
-- JavaScript 中到处都是通过原型链继承的例子。比如，你可以尝试从 String、Date、Number 和 Array 全局对象的原型中寻找方法和属性。它们都在原型上定义了一些方法，因此当你创建一个字符串时：
+- JavaScript 中到处都是通过原型链继承的例子。比如，你可以尝试从 [String](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String)、[Date](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Date)、[Number](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Number) 和 [Array](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array) 全局对象的原型中寻找方法和属性。它们都在原型上定义了一些方法，因此当你创建一个字符串时：
 
 `var myString = 'This is my string.';`
   
-  - myString 立即具有了一些有用的方法，如 split()、indexOf()、replace() 等。
+  - myString 立即具有了一些有用的方法，如 [split()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/split)、[indexOf()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/indexOf)、[replace()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String/replace) 等。
 
-- **重要**：prototype 属性大概是 JavaScript 中最容易混淆的名称之一。你可能会认为，this 关键字指向当前对象的原型对象，其实不是（还记得么？原型对象是一个内部对象，应当使用 __proto__ 访问）。prototype 属性包含（指向）一个对象，你在这个对象中定义需要被继承的成员。
+- **重要**：prototype 属性大概是 JavaScript 中最容易混淆的名称之一。你可能会认为，this 关键字指向当前对象的原型对象，其实不是（还记得么？原型对象是一个内部对象，应当使用 `__proto__`访问）。prototype 属性包含（指向）一个对象，你在这个对象中定义需要被继承的成员。
 
 ## 五、create()
-- 我们曾经讲过如何用 Object.create() 方法创建新的对象实例。
+- 我们曾经讲过如何用 [Object.create()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/create) 方法创建新的对象实例。
   - 1.例如，在上个例子的 JavaScript 控制台中输入：
 
   `var person2 = Object.create(person1);`
@@ -603,7 +603,7 @@
 `person1.constructor.name`
 
 ## 六、修改原型
-- 从我们从下面这个例子来看一下如何修改构造器的 prototype 属性。
+- 回到 [oojs-class-further-exercises.html](https://mdn.github.io/learning-area/javascript/oojs/introduction/oojs-class-further-exercises.html) 的例子，从我们从下面这个例子来看一下如何修改构造器的 prototype 属性。
   - 1、在已有的 JavaScript 的末尾添加如下代码，这段代码将为构造器的 prototype 属性添加一个新的方法：
 
   `Person.prototype.farewell = function() {`
@@ -664,6 +664,7 @@
 `Test.prototype.y = function () { ... }`
 
 `// 等等……`
+- 在 Piotr Zalewa 的 [school plan app](https://github.com/zalun/school-plan-app/blob/master/stage9/js/index.js) 样例中可以看到这种模式。
 
 # JavaScript 中的继承
 - 1、如何创建“子”对象类别（构造器）并从“父”类别中继承功能
@@ -978,8 +979,582 @@
   - 3、那些在构造函数原型上定义、由所有实例和对象类继承的。这些包括在构造函数的原型属性上定义的任何成员，如myConstructor.prototype.x()。
 
 ## 十、何时在 JavaScript 中使用继承？
+- 原型和继承代表了JavaScript这门语言里最复杂的一些方面，但是JavaScript的强大和灵活性正是来自于它的对象体系和继承方式，这很值得花时间去好好理解下它是如何工作的。
+- 在某种程度上来说，您一直都在使用继承 - 无论您是使用WebAPI的不同特性还是调用字符串、数组等浏览器内置对象的方法和属性的时候，您都在隐式地使用继承。
+- 就在自己代码中使用继承而言，您可能不会使用的非常频繁，特定是在小型项目中或者刚开始学习时 - 因为当您不需要对象和继承的时候，仅仅为了使用而使用它们只是在浪费时间而已。但是随着您的代码量的增大，您会越来越发现它的必要性。如果您开始创建一系列拥有相似特性的对象时，那么创建一个包含所有共有功能的通用对象，然后在更特殊的对象类型中继承这些特性，将会变得更加方便有用。
+- **注**: 考虑到JavaScript的工作方式，由于原型链等特性的存在，在不同对象之间功能的共享通常被叫做 **委托** - 特殊的对象将功能委托给通用的对象类型完成。这也许比将其称之为继承更为贴切，因为“被继承”了的功能并没有被拷贝到正在“进行继承”的对象中，相反它仍存在于通用的对象中。
+- 在使用继承时，建议您不要使用过多层次的继承，并仔细追踪定义方法和属性的位置。很有可能您的代码会临时修改了浏览器内置对象的原型，但您不应该这么做，除非您有足够充分的理由。过多的继承会在调试代码时给您带来无尽的混乱和痛苦。
+- 总之，对象是另一种形式的代码重用，就像函数和循环一样，有他们特定的角色和优点。如果您发现自己创建了一堆相关的变量和函数，还想一起追踪它们并将其灵活打包的话，对象是个不错的主意。对象在您打算把一个数据集合从一个地方传递到另一个地方的时候非常有用。这些都可以在不使用构造器和继承的情况下完成。如果您只是需要一个单一的对象实例，也许使用对象常量会好些，您当然不需要使用继承。
+
+## 十一、参见
+- [ObjectPlayground.com](http://www.objectplayground.com/) - 一个非常有用的、用于了解对象的交互式学习网站。
+- [Secrets of the JavaScript Ninja](https://www.amazon.com/gp/product/193398869X/), 第6章 - 由John Resig和Bear Bibeault撰写的关于高级JavaScript概念和技术的好书。第6章很好地介绍了原型和继承的相关方面；您可以很容易地找到打印版本或在线副本。
+- [You Don't Know JS: this & Object Prototypes](https://github.com/getify/You-Dont-Know-JS/blob/master/this%20&%20object%20prototypes/README.md#you-dont-know-js-this--object-prototypes) - 凯尔·辛普森（Kyle Simpson）的一系列优秀的JavaScript手册，第5章对原型的解释比我们在这里做的更详细。我们在本系列针对初学者的文章中提出了简化的观点，而凯尔深入学习，并提供了更为复杂但更准确的图景。
+
+## 十二、总结
+- 这篇文章覆盖了剩余的 OOJS 理论的核心知识和一些语法
+- 理解了 JavaScript 中的对象和 OOP 基础，原型和原型继承机制
+- 如何创建类（constructors）和对象实例
+- 为类增加功能
+- 通过从其他类继承而创建新的子类
+
+# 使用JSON
+- JavaScript Object Notation (JSON), 一种使用 JavaScript 对象写的数据传输格式。
+- JavaScript对象表示法（JSON）是用于将结构化数据表示为JavaScript对象的标准格式，通常用于在网站上表示和传输数据（例如从服务器向客户端发送一些数据，因此可以将其显示在网页上）
+### 目标：
+- 1、理解 JSON 的数据储存工作原理
+- 2、创建您的 JSON 对象
+## 一、不，说真的，什么是 JSON?
+- 1、JSON 是一种按照JavaScript对象语法的数据格式，这是 [Douglas Crockford](https://en.wikipedia.org/wiki/Douglas_Crockford) 推广的。虽然它是基于 JavaScript 语法，但它独立于JavaScript，这也是为什么许多程序环境能够读取（解读）和生成 JSON。 
+- 2、JSON可以作为一个对象或者字符串存在，前者用于解读 JSON 中的数据，后者用于通过网络传输 JSON 数据。 这不是一个大事件——JavaScript 提供一个全局的 可访问的 [JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON) 对象来对这两种数据进行转换。
+- 3、一个 JSON 对象可以被储存在它自己的文件中，这基本上就是一个文本文件，扩展名为 .json， 还有 MIME type 用于 application/json.
+
+## JSON 结构
+- 我们已经可以推测出 JSON 对象就是基于 JavaScript 对象，而且这几乎是正确的。您可以把 JavaScript 对象原原本本的写入 JSON 数据——字符串，数字，数组，布尔还有其它的字面值对象。这允许您构造出一个对象树，如下：
+
+`{`
+
+  `"squadName" : "Super hero squad",`
+
+  `"homeTown" : "Metro City",`
+
+  `"formed" : 2016,`
+
+  `"secretBase" : "Super tower",`
+
+  `"active" : true,`
+
+  `"members" : [`
+
+    `{`
+
+      `"name" : "Molecule Man",`
+
+      `"age" : 29,`
+
+      `"secretIdentity" : "Dan Jukes",`
+
+      `"powers" : [`
+
+        `"Radiation resistance",`
+
+        `"Turning tiny",`
+
+        `"Radiation blast"`
+
+      `]`
+
+    `},`
+
+    `{`
+
+      `"name" : "Madame Uppercut",`
+
+      `"age" : 39,`
+
+      `"secretIdentity" : "Jane Wilson",`
+
+      `"powers" : [`
+
+        `"Million tonne punch",`
+
+        `"Damage resistance",`
+
+        `"Superhuman reflexes"`
+
+      `]`
+
+    `},`
+
+    `{`
+
+      `"name" : "Eternal Flame",`
+
+      `"age" : 1000000,`
+
+      `"secretIdentity" : "Unknown",`
+
+      `"powers" : [`
+
+        `"Immortality",`
+
+        `"Heat Immunity",`
+
+        `"Inferno",`
+
+        `"Teleportation",`
+
+        `"Interdimensional travel"`
+
+      `]`
+
+    `}`
+
+  `]`
+
+`}`
+
+- 如果我们要加载对象进入 JavaScript 程序，以保存为一个名为 superHeroes 对象为例，我们使用 . 或 [] 访问对象内的数据（关于. 和 []概念，见 [对象基础](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/Basics) ）。如：
 
 
+  `superHeroes.hometown`
+
+  `superHeroes["active"]`
+
+- 为了访问对象中的对象，您只需简单地链式访问（通过属性名和数组索引）。例如，访问 superHeroes 对象中的 members 数组对象的第二个元素的 powers 数组对象的第三个元素，您可以这样做：
+ 
+  `superHeroes["members"][1]["powers"][2]`
+   
+  - 1、首先我们有变量名 superHeroes，储存对象 。
+  - 2、在对象中我们想访问 members 属性，所以我们使用 `["members"]`。
+  - 3、members 包含有对象数组，我们想要访问第二个元素，所以我们使用[1]。
+  - 4、在对象内，我们想访问 powers 属性，所以我们使用 ["powers"]。
+  - 5、powers 属性是一个包含英雄技能的数组。我们想要第三个，所以我们使用[2]。
+
+## JSON 数组
+- 前面我们已经说过，”我们已经可以推测出 JSON 对象就是基于 JavaScript 对象，而且这几乎是正确的“——我们说几乎正确的原因是数组对象也是一种合法的 JSON 对象，例如：
+
+`[`
+
+  `{`
+
+    `"name" : "Molecule Man",`
+
+    `"age" : 29,`
+
+    `"secretIdentity" : "Dan Jukes",`
+
+    `"powers" : [`
+
+      `"Radiation resistance",`
+
+      `"Turning tiny",`
+
+      `"Radiation blast"`
+
+    `]`
+
+  `},`
+
+  `{`
+
+    `"name" : "Madame Uppercut",`
+
+    `"age" : 39,`
+
+    `"secretIdentity" : "Jane Wilson",`
+
+    `"powers" : [`
+
+      `"Million tonne punch",`
+
+      `"Damage resistance",`
+
+      `"Superhuman reflexes"`
+
+    `]`
+
+  `}`
+
+`]`
+
+  - 上面是完全合法的 JSON。您只需要通过数组索引就可以访问数组元素，如`[0]["powers"][0]`。
+
+## 其他注意事项
+- JSON 是一种纯数据格式，它只包含属性，没有方法。
+- JSON 要求有两头的 { } 来使其合法。最安全的写法是有两边的括号，而不是一边。
+- 甚至一个错位的逗号或分号就可以导致  JSON 文件出错。您应该小心的检查您想使用的数据(虽然计算机生成的 JSON 很少出错，只要生成程序正常工作)。您可以通过像 [JSONLint](https://jsonlint.com/) 的应用程序来检验 JSON。
+- JSON 可以将任何标准合法的 JSON 数据格式化保存，不只是数组和对象。比如，一个单一的字符串或者数字可以是合法的 JSON 对象。虽然不是特别有用处……
+- 不像 JavaScript 标识符可以用作属性，在 JSON 中，只有字符串才能用作属性。
+
+# 主动学习 : 一个JSON 示例
+## 1、开始
+
+`<!DOCTYPE html>`
+
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<title>Our superheroes</title>`
+
+    `<link href="https://fonts.googleapis.com/css?family=Faster+One" rel="stylesheet"> `
+
+    `<style type="text/css">`
+
+    `/* || general styles */`
+
+        `html {`
+
+          `font-family: 'helvetica neue', helvetica, arial, sans-serif;`
+
+        `}`
+
+        `body {`
+
+          `width: 800px;`
+
+          `margin: 0 auto;`
+
+        `}`
+
+        `h1, h2 {`
+
+          `font-family: 'Faster One', cursive;`
+
+        `}`
+
+        `/* header styles */`
+
+        `h1 {`
+
+          `font-size: 4rem;`
+
+          `text-align: center;`
+
+        `}`
+
+        `header p {`
+
+          `font-size: 1.3rem;`
+
+          `font-weight: bold;`
+
+          `text-align: center;`
+
+        `}`
+
+        `/* section styles */`
+
+        `section article {`
+
+          `width: 33%;`
+
+          `float: left;`
+
+        `}`
+
+        `section p {`
+
+          `margin: 5px 0;`
+
+        `}`
+
+        `section ul {`
+
+          `margin-top: 0;`
+
+        `}`
+
+        `h2 {`
+
+          `font-size: 2.5rem;`
+
+          `letter-spacing: -5px;`
+
+          `margin-bottom: 10px;`
+
+        `}`
+
+    `</style>`
+
+  `</head>`
+
+  `<body>`
+
+      `<header>`
+
+      `</header>`
+
+      `<section>`
+
+      `</section>`
+
+    `<script>`
+
+    `var header = document.querySelector('header');`
+
+    `var section = document.querySelector('section');`
+
+    `// 1、保存一个即将访问的 URL 作为变量`
+
+    `var requestURL = 'https://mdn.github.io/learning-area/javascript/oojs/json/superheroes.json';  `
+
+
+    `// 2、为了创建一个HTTP请求，需要创建一个HTTP请求对象，通过new构造函数的形式。`
+
+    `var request = new XMLHttpRequest();`
+
+    `// 3、使用open()函数打开一个新请求`
+
+    `request.open('GET', requestURL);`
+
+
+    `// 4、设定 responseType 为 JSON,发送请求`
+
+    `request.responseType = 'json';`
+
+    `request.send();`
+
+    `// 5、最后一点内容涉及相应来自服务器的返回数据，然后处理它`
+
+    `request.onload = function(){`
+
+        `var superheroes = request.response;`
+
+        `populateHeader(superheroes);`
+
+        `showHeroes(superheroes);`
+
+    `}`
+
+
+    `function populateHeader(jsonObj){`
+
+        `var myH1 = document.createElement('h1');`
+
+        `myH1.textContent = jsonObj['squadName'];`
+
+        `header.appendChild(myH1);`
+
+        `var myPara = document.createElement('p');`
+
+        `myPara.textContent = 'Hometown: ' + jsonObj['homeTown'] + ' // Formed: ' + jsonObj['formed'];`
+
+        `header.appendChild(myPara);`
+
+    `}`
+
+    `// 创建英雄卡片`
+
+    `function showHeroes(jsonObj){`
+
+        `var heroes = jsonObj['members'];`
+
+        `for(i = 0; i < heroes.length; i++ ){`
+
+            `var myArticle = document.createElement('article');`
+
+            `var myH2 = document.createElement('h2');`
+
+            `var myPara1 = document.createElement('p');`
+
+            `var myPara2 = document.createElement('p');`
+
+            `var myPara3 = document.createElement('p');`
+
+            `var myList = document.createElement('ul');`
+
+
+            `myH2.textContent = heroes[i].name;`
+
+            `myPara1.textContent = 'Secret identity: ' + heroes[i].secretIdentity;`
+
+            `myPara2.textContent = 'Age: ' + heroes[i].age;`
+
+            `myPara3.textContent = 'Superpowers:';`
+
+            `var superPowers = heroes[i].powers;`
+
+            `for(j = 0; j < superPowers.length; j++){`
+
+                `var listItem = document.createElement('li');`
+
+                `listItem.textContent = superPowers[j];`
+
+                `myList.appendChild(listItem);`
+
+            `}`
+            
+            `myArticle.appendChild(myH2);`
+
+            `myArticle.appendChild(myPara1);`
+
+            `myArticle.appendChild(myPara2);`
+
+            `myArticle.appendChild(myPara3);`
+
+            `myArticle.appendChild(myList);`
+
+            `section.appendChild(myArticle);`
+
+        `}`
+
+    `}`
+
+    `</script>`
+
+  `</body>`
+
+`</html>`
+
+## 2、加载我们的JSON
+- 为了载入 JSON 到页面中，我们将使用 一个名为XMLHTTPRequest的API（常称为XHR）。这是一个非常有用的 JavaScript 对象，使我们能够通过代码来向服务器请求资源文件(如：图片，文本，JSON，甚至HTML片段)，意味着我们可以更新小段内容而不用重新加载整个页面。这将有更多响应页面，听起来让人兴奋，但是这部分超出我们本部分的文章，所以就不多详述了。
+- 1、首先，我们将保存一个即将访问的 URL 作为变量。在您的 JavaScript 代码的底部添加下面的代码: 
+   
+  `var requestURL = 'https://mdn.github.io/learning-area/javascript/oojs/json/superheroes.json';`
+
+- 2、为了创建一个HTTP请求，我们需要创建一个HTTP请求对象，通过 new 构造函数的形式。在您最下面的代码中写入：
+  
+  `var request = new XMLHttpRequest();`
+
+- 3、现在我们需要使用 open() 函数打开一个新的请求，添加如下代码：
+
+   `request.open('GET', requestURL);`
+  
+  - 这个函数至少含有两个参数，其它的是可选参数。对于示例我们只需要两个强制参数：
+  - HTTP 方法，网络连接时使用。这个示例中 GET 就可以了，因为我们只要获得简单的数据。
+  - URL，用于指向请求的地址。我们使用之前保存的变量。
+- 4、接下来，添加，两行代码，我们设定 responseType 为 JSON，所以服务器将知道我们想要返回一个 JSON 对象，然后发送请求 :
+
+   `request.responseType = 'json';`
+
+   `request.send();`
+
+- 5、最后一点内容涉及相应来自服务器的返回数据，然后处理它，添加如下代码在您先前的代码下方：
+
+`  request.onload = function() {`
+
+     `var superHeroes = request.response;`
+
+     `populateHeader(superHeroes);`
+
+     `showHeroes(superHeroes);`
+
+  `}`
+
+- 这儿我们保存了相应我们请求的数据(访问 response 属性) 于变量 superHeroes ;这个变量现在含有 JSON！我们现在把superHeroes传给两个函数，第一个函数将会用正确的数据填充`<header>`，同时第二个函数将创建一个信息卡片，然后把它插入`<section>`中。
+- 我们把代码包在事件处理函数中，当请求对象load事件触发时执行代码(见onload)，这是因为请求对象load事件只有在请求成功时触发；这种方式可以保证事件触发时 `request.response` 是绝对可以访问的。
+
+## 3、定位 header
+- 现在我们已经获得我们的JSON数据，让我们利用它来写两个我们使用的函数。首先，添加下面的代码于之前的代码下方：
+
+` function populateHeader(jsonObj) {`
+
+  `var myH1 = document.createElement('h1');`
+
+  `myH1.textContent = jsonObj['squadName'];`
+
+  `header.appendChild(myH1);`
+
+  `var myPara = document.createElement('p');`
+
+  `myPara.textContent = 'Hometown: ' + jsonObj['homeTown'] + ' // Formed: ' + jsonObj['formed'];`
+
+  `header.appendChild(myPara);`
+
+`}`
+
+- 我们称参数为 jsonObj，那也是为什么我们要在其中调用 JSON 对象。这儿我们首先使用 [createElement()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) 创建了一个 <h1> 节点，将它的 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) 设为 JSON 对象的 squadName 属性，然后通过[appendChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild)把它加入 `<header>`中。然后我们对段落做了相同的一件事情：创建，设置内容，追加到 `<header>`。唯一的不同在于它的内容设为一个与 JSON 内属性 homeTown 和formed相关联的字符串。
+
+## 4、创建英雄信息卡片
+- 接下来，添加如下的函数到脚本代码底部，这个函数创建和展示了superhero cards：
+
+`function showHeroes(jsonObj) {`
+
+  `var heroes = jsonObj['members'];`
+      
+  `for(i = 0; i < heroes.length; i++) {`
+
+    `var myArticle = document.createElement('article');`
+
+    `var myH2 = document.createElement('h2');`
+
+    `var myPara1 = document.createElement('p');`
+
+    `var myPara2 = document.createElement('p');`
+
+    `var myPara3 = document.createElement('p');`
+
+    `var myList = document.createElement('ul');`
+
+    `myH2.textContent = heroes[i].name;`
+
+    `myPara1.textContent = 'Secret identity: ' + heroes[i].secretIdentity;`
+
+    `myPara2.textContent = 'Age: ' + heroes[i].age;`
+
+    `myPara3.textContent = 'Superpowers:';`
+        
+    `var superPowers = heroes[i].powers;`
+
+    `for(j = 0; j < superPowers.length; j++) {`
+
+      `var listItem = document.createElement('li');`
+
+      `listItem.textContent = superPowers[j];`
+
+      `myList.appendChild(listItem);`
+
+    `}`
+
+    `myArticle.appendChild(myH2);`
+
+    `myArticle.appendChild(myPara1);`
+
+    `myArticle.appendChild(myPara2);`
+
+    `myArticle.appendChild(myPara3);`
+
+    `myArticle.appendChild(myList);`
+
+    `section.appendChild(myArticle);`
+
+  `}`
+
+`}`
+
+- 首先，我们保存了 JSON 的 members 属性作为一个变量。这个数组含有多个带有英雄信息的对象。
+- 接下来，我们使用一个循环来，遍历每个元素。对于每一个元素，我们：
+  - 创建几个元素： 一个 `<article>`,一个 `<h2>`, 三个 `<p>`s, 和一个 `<ul>`。
+  - 设置 `<h2>` 为当前英雄的 name。
+  - 使用他们的secretIdentity, age, "Superpowers:" 介绍信息列表 填充三个段落来。
+  - 保存 powers 属性于另一个变量 superPowers，包含英雄的superpowers列表。
+  - 使用另一个循环来遍历当前的英雄的 superpowers ，对于每一个元素我们创建`<li>`元素，把superpower放进去，然后使用appendChild()把 listItem 放入`<ul>` 元素中。
+  - 最后一件事情是追加`<h2>`,`<p>`,还有`<ul>`进入 `<article>` (myArticle)。然后将`<article>` 追加到 `<section>`。追加的顺序很重要，因为他们将被展示在 HTML 中。
+
+ ## 6、对象和文本间的转换
+- 上述示例就访问 JSON 而言是简单的，因为我们设置了 XHR 来访问 JSON 格式数据： 
+
+`request.responseType = 'json';`
+
+- 但是有时候我们没有那么幸运，我们接收到一些 字符串作为 JSON 数据，然后我们想要将它转换为对象。当我们想要发送 JSON 数据作为信息，我们将需要转换它为字符串，我们经常需要正确的转换数据，幸运的是，这两个问题在web环境中是那么普遍以至于浏览器拥有一个内建的 JSON，包含以下两个方法。
+  - [parse()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse): 以文本字符串形式接受JSON对象作为参数，并返回相应的对象。。
+  - [stringify()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify): 接收一个对象作为参数，返回一个对应的JSON字符串。
+
+- 您可以看看我们 [heroes-finished-json-parse.html](https://github.com/mdn/learning-area/blob/master/javascript/oojs/json/heroes-finished-json-parse.html) 示例的第一个操作 (见 [source code](https://mdn.github.io/learning-area/javascript/oojs/json/heroes-finished-json-parse.html)) ，除了返回的是 text，这做了一件与我们之前一模一样的事情，然后使用 parse() 来将他转换成为 JavaScript 对象。关键片段如下：
+
+`request.open('GET', requestURL);`
+
+`request.responseType = 'text'; // now we're getting a string!`
+
+`request.send();`
+
+`request.onload = function() {`
+
+  `var superHeroesText = request.response; // get the string from the response`
+
+  `var superHeroes = JSON.parse(superHeroesText); // convert it to an object`
+
+  `populateHeader(superHeroes);`
+
+  `showHeroes(superHeroes);`
+
+`}`
+
+- 正如您所想, `stringify()` 做相反的事情. 尝试将下面的代码输入您的浏览器 JS 控制台来看看会发生什么：
+
+`var myJSON = { "name" : "Chris", "age" : "38" };`
+
+`myJSON`
+
+`var myString = JSON.stringify(myJSON);`
+
+`myString`
+
+- 这儿我们创建了一个JavaScript 对象，然后检查了它包含了什么，然后用stringify() 将它转换成JSON字符串，最后保存返回值作为变量。然后再一次检查。
 
 
 
