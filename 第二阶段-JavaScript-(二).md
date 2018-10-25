@@ -669,6 +669,318 @@
 - 1、如何创建“子”对象类别（构造器）并从“父”类别中继承功能
 - 2、针对何时何处使用 OOJS 给出建议
 ## 一、原型式的继承
+- 到目前为止我们已经了解了一些关于原型链的实现方式以及成员变量是如何通过它来实现继承，但是之前涉及到的大部分都是浏览器内置函数（比如 String、Date、Number 和 Array），那么我们如何创建一个继承自另一对象的JavaScript对象呢？
+- 有些人认为JavaScript并不是真正的面向对象语言，在经典的面向对象语言中，您可能倾向于定义类对象,然后您可以简单地定义哪些类继承哪些类。
+- JavaScript使用了另一套实现方式，继承的对象函数并不是通过复制而来，而是通过原型链继承（通常被称为 **原型式继承 —— prototypal inheritance**）。
+
+## 二、开始
+
+`<script>`
+
+`var input = document.querySelector('input');`
+
+`var btn = document.querySelector('button');`
+
+`var para = document.querySelector('p');`
+
+`btn.onclick = function() {`
+
+    `var code = input.value;`
+
+    `para.textContent = eval(code);`
+
+`}`
+
+`function Person(first, last, age, gender, interests) {`
+
+    `this.name = {`
+
+        `first, last`
+
+    `};`
+
+    `this.age = age;`
+
+    `this.gender = gender;`
+
+    `this.interests = interests;`
+
+`};`
+
+`Person.prototype.bio = function() {`
+
+    `// First define a string, and make it equal to the part of`
+
+    `// the bio that we know will always be the same.`
+
+    `var string = this.name.first + ' ' + this.name.last + ' is ' + this.age + ' years old.;`
+
+    `// define a variable that will contain the pronoun part of`
+
+    `// the second sentence`
+
+    `var pronoun;`
+
+    `// check what the value of gender is, and set pronoun`
+
+    `// to an appropriate value in each case`
+
+    `if(this.gender === 'male' || this.gender === 'Male' || this.gender === 'm' || this.gender === 'M') {`
+
+        `pronoun ='He likes ';`
+
+    `}`
+
+    `else if(this.gender === 'female' || this.gender === 'Female' || this.gender === 'f' || this.gender === 'F') {`
+
+        `pronoun ='She likes ';`
+
+    `}`
+
+    `else {`
+
+        `pronoun ='They like ';`
+
+    `}`
+
+    `// add the pronoun string on to the end of the main string`
+
+    `string += pronoun;`
+
+    `// use another conditional to structure the last part of the`
+
+    `// second sentence depending on whether the number of interests`
+
+    `// is 1, 2, or 3`
+
+    `if(this.interests.length === 1) {`
+
+        `string += this.interests[0] + '.';`
+
+    `}`
+
+    `else if(this.interests.length === 2) {`
+
+        `string += this.interests[0] + ' and ' + this.interests[1] + '.';`
+
+    `}`
+
+    `else {`
+
+        `// if there are more than 2 interests, we loop through them`
+
+        `// all, adding each one to the main string followed by a comma, // except for the last one, which needs an and & a full stop`
+
+        `for(var i = 0;`
+
+        `i < this.interests.length;`
+
+        `i++) {`
+
+            `if(i === this.interests.length - 1) {`
+
+                `string += 'and ' + this.interests[i] + '.';`
+
+            `}`
+
+            `else {`
+
+                `string += this.interests[i] + ', ';`
+
+            `}`
+
+        `}`
+
+    `}`
+
+    `// finally, with the string built, we alert() it`
+
+    `alert(string);`
+
+`};`
+
+`Person.prototype.greeting = function() {`
+
+    `alert('Hi! I\'m ' + this.name.first + '.');`
+
+`};`
+
+`Person.prototype.farewell = function() {`
+
+    `alert(this.name.first + ' has left the building. Bye for now!');`
+
+`}`
+
+`var person1 = new Person('Tammi', 'Smith', 17, 'female', ['music', 'skiing', 'kickboxing']);`
+
+`</script>`
+
+- 所有的方法都定义在构造器的原型上，比如：
+
+`Person.prototype.greeting = function() {`
+
+  `alert('Hi! I\'m ' + this.name.first + '.');`
+
+`};`
+
+- 注意：在源代码中，你可以看到已定义的bio()和farewell()方法。随后，你将看到它们被其他的构造器所继承。
+- 比如我们想要创建一个Teacher类，就像我们前面在面向对象概念解释时用的那个一样。这个类会继承Person的所有成员，同时也包括：
+  - 1、一个新的属性，subject——这个属性包含了教师教授的学科。
+  - 2、一个被更新的greeting()方法，这个方法打招呼听起来比一般的greeting()方法更正式一点——对于一个教授一些学生的老师来说。
+
+## 三、定义 Teacher() 构造器函数
+- 我们要做的第一件事是创建一个Teacher()构造器——将下面的代码加入到现有代码之下：
+
+`function Teacher(first, last, age, gender, interests, subject) {`
+
+  `Person.call(this, first, last, age, gender, interests);`
+
+  `this.subject = subject;`
+
+`}`
+
+- 这在很多方面看起来都和Person的构造器很像，但是这里有一些我们从没见过的奇怪玩意——**call()函数**。基本上，这个函数允许您调用一个在这个文件里别处定义的函数。第一个参数指明了在您运行这个函数时想对“this”指定的值，也就是说，您可以重新指定您调用的函数里所有“this”指向的对象。其他的变量指明了所有目标函数运行时接受的参数。
+
+- 注：在这个例子里我们在创建一个新的对象实例时同时指派了继承的所有属性，但是注意您需要在构造器里将它们作为参数来指派，即使实例不要求它们被作为参数指派（比如也许您在创建对象的时候已经得到了一个设置为任意值的属性）
+
+- 所以在这个例子里，我们很有效的在Teacher()构造函数里运行了Person()构造函数（见上文），得到了和在Teacher()里定义的一样的属性，但是用的是传送给Teacher()，而不是Person()的值（我们简单使用这里的this作为传给call()的this，意味着this指向Teacher()函数）。
+
+- 在构造器里的最后一行代码简单地定义了一个新的subject属性，这将是教师会有的，而一般人没有的属性。
+
+- 顺便提一下，我们本也可以这么做：
+
+`function Teacher(first, last, age, gender, interests, subject) {`
+
+  `this.name = {`
+
+    `first,`
+
+    `last`
+
+  `};`
+
+  `this.age = age;`
+
+  `this.gender = gender;`
+
+  `this.interests = interests;`
+
+  `this.subject = subject;`
+
+`}`
+
+  - 但是这只是重新定义了一遍属性，并不是将他们从Person()中继承过来的，所以这违背了我们的初衷。这样写也会需要更长的代码。
+
+## 四、从无参构造函数继承
+- 请注意，如果您继承的构造函数不从传入的参数中获取其属性值，则不需要在call()中为其指定其他参数。所以，例如，如果您有一些相当简单的东西：
+
+`function Brick() {`
+
+  `this.width = 10;`
+
+  `this.height = 20;`
+
+`}`
+
+- 您可以这样继承width和height属性（以及下面描述的其他步骤）：
+
+`function BlueGlassBrick() {`
+
+  `Brick.call(this);`
+
+  `this.opacity = 0.5;`
+
+  `this.color = 'blue';`
+
+`}`
+
+- 请注意，我们仅传入了this到call()中 - 不需要其他参数，因为我们不会继承通过参数设置的父级的任何属性。
+
+## 五、设置 Teacher() 的原型和构造器引用
+- 到目前为止一切看起来都还行，但是我们遇到问题了。我们已经定义了一个新的构造器，这个构造器默认有一个空的原型属性。我们需要让Teacher()从Person()的原型对象里继承方法。我们要怎么做呢？
+  - 1、在您上的添加内容的下面加上以下这一行：
+
+  `Teacher.prototype = Object.create(Person.prototype);`
+  
+  - 这里我们的老朋友create()又来帮忙了——在这个例子里我们用这个函数来创建一个和Person.prototype一样的新的原型属性值（这个属性指向一个包括属性和方法的对象），然后将其作为Teacher.prototype的属性值。这意味着Teacher.prototype现在会继承Person.prototype的所有属性和方法。
+
+  - 2、在我们接下去做之前，还需要完成一件事 — 现在Teacher()的prototype的constructor属性指向的是Person(), 这是因为我们生成Teacher()的方式决定的。将您写的页面在浏览器中打开，进入JavaScript控制台，输入以下代码来确认：  `Teacher.prototype.constructor`
+
+  - 3、这或许会成为很大的问题，所以我们需要将其正确设置——您可以回到源代码，在底下加上这一行代码来解决：
+
+  `Teacher.prototype.constructor = Teacher;`
+
+  - 4、当您保存并刷新页面以后，输入Teacher.prototype.constructor就会得到Teacher()。
+
+- **注**：
+  - 1、每一个函数对象（Function）都有一个prototype属性，并且只有函数对象有prototype属性，因为prototype本身就是定义在Function对象下的属性。当我们输入类似var person1=new Person(...)来构造对象时，JavaScript实际上参考的是Person.prototype指向的对象来生成person1。另一方面，Person()函数是Person.prototype的构造函数，也就是说Person===Person.prototype.constructor（不信的话可以试试）。
+  - 2、在定义新的构造函数Teacher时，我们通过function.call来调用父类的构造函数，但是这样无法自动指定Teacher.prototype的值，这样Teacher.prototype就只能包含在构造函数里构造的属性，而没有方法。因此我们利用Object.create()方法将Person.prototype作为Teacher.prototype的原型对象，并改变其构造器指向，使之与Teacher关联。
+  - 3、任何您想要被继承的方法都应该定义在构造函数的prototype对象里，并且永远使用父类的prototype来创造子类的prototype，这样才不会打乱类继承结构。
+
+## 六、向 Teacher() 添加一个新的greeting()函数
+- 为了完善代码，您还需在构造函数Teacher()上定义一个新的函数greeting()。最简单的方法是在Teacher的原型上定义它—把以下代码添加到您代码的底部：
+
+`Teacher.prototype.greeting = function() {`
+
+  `var prefix;`
+
+  `if(this.gender === 'male' || this.gender === 'Male' || this.gender === 'm' || this.gender === 'M') {`
+
+    `prefix = 'Mr.';`
+
+  `} else if(this.gender === 'female' || this.gender === 'Female' || this.gender === 'f' || this.gender === 'F') {`
+
+    `prefix = 'Mrs.';`
+
+  `} else {`
+
+    `prefix = 'Mx.';`
+
+  `}`
+
+  `alert('Hello. My name is ' + prefix + ' ' + this.name.last + ', and I teach ' + this.subject + '.');`
+
+`};`
+
+- 这样就会出现老师打招呼的弹窗，老师打招呼会使用条件结构判断性别从而使用正确的称呼。
+
+## 七、范例尝试
+
+`var teacher1 = new Teacher('Dave', 'Griffiths', 31, 'male', ['football', 'cookery'], 'mathematics');`
+
+- 当您保存代码并刷新的时候，试一下您的老师实例的属性和方法：
+
+`teacher1.name.first;`
+
+`teacher1.interests[0];`
+
+`teacher1.bio();`
+
+`teacher1.subject;`
+
+`teacher1.greeting();`
+
+ - 前面三个进入到从Person()的构造器 继承的属性和方法，后面两个则是只有Teacher()的构造器才有的属性和方法。
+
+ - 我们在这里讲述的技巧并不是 JavaScript 中创建继承类的唯一方式，但是这个技巧也还不错，非常好地告诉了您如何在 JavaScript 中实行继承操作。
+
+ - 您可能对在 JavaScript中使用其他方法来实行继承会感兴趣(参见 [Classes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes))。我们没有覆盖那些内容，因为并不是每种浏览器都会支持这些方法。我们在这一系列文章中介绍的所有其他方法都会被 IE9 支持或者更老的浏览器支持，也有一些方法可以支持更老的浏览器。
+
+ - 一个常用的方法是使用 JavaScript 语言库——最热门的一些库提供一些方法让我们更快更好地实行继承。比如[CoffeeScript](https://coffeescript.org/#async-functions)就提供一些类和扩展。
+
+## 八、更多练习
+- 也将学生类作为一个概念，继承了 Person 所有的属性和方法，也有一个不同的打招呼的方法（比老师的打招呼轻松随意一些）。
+
+## 九、对象成员总结
+- 总结一下，您应该基本了解了以下三种属性或者方法：
+  - 1、那些定义在构造器函数中的、用于给予对象实例的。这些都很容易发现 - 在您自己的代码中，它们是构造函数中使用this.x = x类型的行；在内置的浏览器代码中，它们是可用于对象实例的成员（通常通过使用new关键字调用构造函数来创建，例如var myInstance = new myConstructor()）。
+  - 2、那些直接在构造函数上定义、仅在构造函数上可用的。这些通常仅在内置的浏览器对象中可用，并通过被直接链接到构造函数而不是实例来识别。 例如Object.keys()。
+  - 3、那些在构造函数原型上定义、由所有实例和对象类继承的。这些包括在构造函数的原型属性上定义的任何成员，如myConstructor.prototype.x()。
+
+## 十、何时在 JavaScript 中使用继承？
+
+
+
 
 
 
