@@ -1447,7 +1447,7 @@
 
 `}`
 
-- 我们称参数为 jsonObj，那也是为什么我们要在其中调用 JSON 对象。这儿我们首先使用 [createElement()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) 创建了一个 <h1> 节点，将它的 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) 设为 JSON 对象的 squadName 属性，然后通过[appendChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild)把它加入 `<header>`中。然后我们对段落做了相同的一件事情：创建，设置内容，追加到 `<header>`。唯一的不同在于它的内容设为一个与 JSON 内属性 homeTown 和formed相关联的字符串。
+- 我们称参数为 jsonObj，那也是为什么我们要在其中调用 JSON 对象。这儿我们首先使用 [createElement()](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) 创建了一个 `<h1>` 节点，将它的 [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) 设为 JSON 对象的 squadName 属性，然后通过[appendChild()](https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild)把它加入 `<header>`中。然后我们对段落做了相同的一件事情：创建，设置内容，追加到 `<header>`。唯一的不同在于它的内容设为一个与 JSON 内属性 homeTown 和formed相关联的字符串。
 
 ## 4、创建英雄信息卡片
 - 接下来，添加如下的函数到脚本代码底部，这个函数创建和展示了superhero cards：
