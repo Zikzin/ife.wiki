@@ -198,6 +198,265 @@
 -另外，一旦调用WebAPI请求，用户就可以在您的代码中启用一些WebAPI请求权限。
 - 这些许可提示会被提供给用户以确保安全 - 如果这些提示不在适当位置，那么网站可能会在您不知情的情况下开始秘密跟踪您的位置，或者通过大量恼人的通知向您发送垃圾邮件。
 
+## 操作文档
+### web浏览器的重要部分
+- window是载入浏览器的标签，在JavaScript中用[Window](https://developer.mozilla.org/zh-CN/docs/Web/API/Window)对象来表示，使用这个对象的可用方法，你可以返回窗口的大小（参见[Window.innerWidth](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerWidth)和[Window.innerHeight](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerHeight)），操作载入窗口的文档，存储客户端上文档的特殊数据（例如使用本地数据库或其他存储设备），为当前窗口绑定[event handler](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#A_series_of_fortunate_events)，等等。
+
+- navigator表示浏览器存在于web上的状态和标识（即用户代理）。在JavaScript中，用[Navigator](https://developer.mozilla.org/zh-CN/docs/Web/API/Navigator)来表示。你可以用这个对象获取一些信息，比如来自用户摄像头的地理信息、用户偏爱的语言、多媒体流等等。
+
+- document（在浏览器中用DOM表示）是载入窗口的实际页面，在JavaScript中用[Document](https://developer.mozilla.org/zh-CN/docs/Web/API/Document) 对象表示，你可以用这个对象来返回和操作文档中HTML和CSS上的信息。例如获取DOM中一个元素的引用，修改其文本内容，并应用新的样式，创建新的元素并添加为当前元素的子元素，甚至把他们一起删除。
+
+### 文档对象模型
+- 在浏览器标签中当前载入的文档用文档对象模型来表示。这是一个由浏览器生成的“树结构”，使编程语言可以很容易的访问HTML结构 — 例如浏览器自己在呈现页面时，使用它将样式和其他信息应用于正确的元素，而页面呈现完成以后，开发人员可以用JavaScript操作DOM。
+
+`<!DOCTYPE html>`
+
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<title>Simple DOM example</title>`
+
+  `</head>`
+
+  `<body>`
+
+      `<section>`
+
+        `<img src="dinosaur.png" alt="A red Tyrannosaurus Rex: A two legged dinosaur standing upright like a human, with small arms, and a large head with lots of sharp teeth.">`
+
+        `<p>Here we will add a link to the <a href="https://www.mozilla.org/">Mozilla homepage</a></p>`
+
+      `</section>`
+
+  `</body>`
+
+`</html>`
+
+
+- 文档中每个元素和文本在树中都有它们自己的入口 — 称之为**节点**。
+   - **元素节点**: 一个元素，存在于DOM中。
+   - **根节点**: 树中顶层节点，在HTML的情况下，总是一个HTML节点（其他标记词汇，如SVG和定制XML将有不同的根元素）。
+   - **子节点**: 直接位于另一个节点内的节点。例如上面例子中，IMG是SECTION的子节点。
+   - **后代节点**: 位于另一个节点内任意位置的节点。例如 上面例子中，IMG是SECTION的子节点，也是一个后代节点。IMG不是BODY的子节点，因为它在树中低了BODY两级，但它是BODY的后代之一。
+   - **父节点**: 里面有另一个节点的节点。例如上面的例子中BODY是SECTION的父节点。
+   - **兄弟节点**: DOM树中位于同一等级的节点。例如上面例子中，IMG和P是兄弟。
+   - **文本节点**: 包含文字串的节点
+
+### 基本的DOM操作
+- 选择dom元素，并储存在一个变量中   
+
+`var link = document.querySelector('a');`
+
+- 使用它的可用属性和方法来操作它   
+ 
+   `link.textContent = 'Mozilla Developer Network';`
+
+    `link.href = 'https://developer.mozilla.org';`
+   
+- 注意，和JavaScript中的许多事情一样，有很多方法可以选择一个元素，并在一个变量中存储一个引用。[Document.querySelector()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelector)是推荐的主流方法，它允许你使用CSS选择器选择元素，使用很方便。上面的querySelector()调用会匹配它在文档中遇到的第一个<a>元素。如果想对多个元素进行匹配和操作，你可以使用[Document.querySelectorAll()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelectorAll)，这个方法匹配文档中每个匹配选择器的元素，并把它们的引用存储在一个[array](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps/Arrays)中。
+
+- [Document.getElementById()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/getElementById)，选择一个id属性值已知的元素，例如`<p id="myId">My paragraph</p>`。ID作为参数传递给函数，即 `var elementRef = document.getElementById('myId')`。
+
+- [Document.getElementsByTagName()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/getElementsByTagName)，返回页面中包含的所有已知类型元素的数组。如<p>s, <a>。元素类型作为参数传递给函数，即`var elementRefArray = document.getElementsByTagName('p')`.
+
+### 创建并放置新的节点
+
+`var para = document.createElement('p');`
+
+`para.textContent = 'We hope you enjoyed the ride.';`
+
+- 使用[Document.createTextNode()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/createTextNode)创建一个文本节点：
+
+`var text = document.createTextNode(' — the premier source for web development knowledge.');`
+
+`linkPara.appendChild(text);`
+
+### 移动和删除元素
+- 如果你想把具有内部链接的段落移到sectioin的底部，简单的做法是：
+
+`sect.appendChild(linkPara);`
+
+- 这样可以把段落下移到section的底部。你可能想过要做第二个副本，但是情况并非如此 — linkPara是指向该段落唯一副本的引用。如果你想做一个副本并也把它添加进去，只能用[Node.cloneNode()](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/cloneNode) 方法来替代。
+
+- 拥有要删除的节点和其父节点的引用： `sect.removeChild(linkPara);`
+
+- 要删除一个仅基于自身引用的节点可能稍微有点复杂，这也是很常见的。没有方法会告诉节点删除自己，所以你必须像下面这样操作。
+
+`linkPara.parentNode.removeChild(linkPara);`
+
+
+### 操作样式
+- **方式一**：是直接在想要动态设置样式的元素内部添加内联样式。这是用[HTMLElement.style](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/style)属性来实现。这个属性包含了文档中每个元素的内联样式信息。你可以设置这个对象的属性直接修改元素样式。
+
+`para.style.color = 'white';`
+
+`para.style.backgroundColor = 'black';`
+
+`para.style.padding = '10px';`
+
+`para.style.width = '250px';`
+
+`para.style.textAlign = 'center';`
+
+
+- 结果：**注意**: CSS样式的JavaSript属性版本以小驼峰式命名法书写，而CSS版本带连接符号（`backgroundColor` 对 `background-color`）。
+
+`<p style="color: white; background-color: black; padding: 10px; width: 250px; text-align: center;">We hope you enjoyed the ride.</p>`
+
+- **方式二**：在HTML的<head>中添加下列代码 :
+
+`<style>`
+
+`.highlight {`
+
+  `color: white;`
+
+  `background-color: black;`
+
+  `padding: 10px;`
+
+  `width: 250px;`
+
+  `text-align: center;`
+
+`}`
+
+`</style>`
+
+- **方式三**：HTML操作的常用方法 — [Element.setAttribute()](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/setAttribute) — 这里有两个参数，你想在元素上设置的属性，你要为它设置的值。
+
+`para.setAttribute('class', 'highlight');`
+
+- 总结：
+  - 第一种方式无需安装，适合简单应用，第二种方式更加正统（没有CSS和JavaScript的混合，没有内联样式，而这些被认为是不好的体验）。当你开始构建更大更具吸引力的应用时，你可能会更多地使用第二种方法，但这完全取决于你自己。
+  - 使用JavaScript创建静态内容是毫无意义的 — 最好将其写入HTML，而不使用JavaScript。
+
+### 从Window对象中获取有用的信息
+
+
+### 一个动态的购物单
+`<!DOCTYPE html>`
+
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<title>Shopping list example</title>`
+
+    `<style>`
+
+      `li {`
+
+        `margin-bottom: 10px;`
+
+      `}`
+
+      `li button {`
+
+        `font-size: 8px;`
+
+        `margin-left: 20px;`
+
+        `color: #666;`
+
+      `}`
+
+    `</style>`
+
+  `</head>`
+
+  `<body>`
+
+    `<h1>My shopping list</h1>`
+
+    `<div>`
+
+      `<label for="item">Enter a new item:</label>`
+
+      `<input type="text" name="item" id="item">`
+
+      `<button>Add item</button>`
+
+    `</div>`
+
+    `<ul>`
+
+    `</ul>`
+
+    `<script>`
+
+        `// 1、创建三个变量来保存list(<ul>)、<input>和<button>元素的引用`
+
+        `var myUl = document.querySelector('ul');`
+
+        `var ipt = document.getElementById('item');`
+
+        `var btn = document.querySelector('button');`
+
+        `// 2、创建一个函数响应点击按钮。`
+
+        `btn.onclick = function(){`
+
+            `//alert('message');`
+
+            `// 3、在函数体内，开始要在一个变量中存储输入框的当前值。`
+
+            `var iptVal = ipt.value;`
+
+            `console.log(iptVal);`
+
+            `// 4、然后，为输入框元素设置空字符 - ''使其为空`
+
+            `iptVal = '';`
+
+            `// 5、创建三个新元素 — 一个list项（<li>），<span>和 <button>，并把它们存入变量之中。`
+
+            `var lis = document.createElement('li');`
+
+            `var span = document.createElement('span');`
+
+            `var delBtn = document.createElement('button');`
+
+            `// 6、把span和button作为list项的子节点。`
+
+            `lis.appendChild(span);`
+
+            `lis.appendChild(delBtn);`
+
+            `// 7、把之前保存的输入框元素的值设置为span的文本内容，按钮的文本内容设置为'Delete'`
+
+            `span.textContent = iptVal;`
+
+            `delBtn.textContent = 'Delete';`
+
+            `// 8、把list项设置为list的子节点。`
+
+            `myUl.appendChild(lis);`
+
+            `// 9、为删除按钮绑定事件处理程序。当点击按钮时，删除它所在的整个list项。`
+
+            `delBtn.onclick = function(){`
+
+                `myUl.removeChild(lis);`
+
+                `// 10、最后，使用focus()方法聚焦输入框准备输入下一个购物项。`
+
+                `ipt.focus();`
+
+            `}`
+
+        `}`
+
+    `</script>`
+
+  `</body>`
+
+`</html>`
 
 
 
