@@ -26,7 +26,7 @@
 ### 2、API可以做什么？
 - 在主流浏览器中有大量的可用API，您可以在代码中做许多的事情，对此可以查看[MDN API index page](https://developer.mozilla.org/en-US/docs/Web/API)。
 
-#### 常见浏览器API
+#### a、常见浏览器API
 - (1)**操作文档的API** ：内置于浏览器中。最明显的例子是[DOM（文档对象模型）](https://developer.mozilla.org/zh-CN/docs/Web/API/Document_Object_Model)API，它允许您操作HTML和CSS — 创建、移除以及修改HTML，动态地将新样式应用到您的页面，等等。每当您看到一个弹出窗口出现在一个页面上，或者显示一些新的内容时，这都是DOM的行为。 您可以在在[Manipulating documents](https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Client-side_web_APIs/Manipulating_documents)中找到关于这些类型的API的更多信息。
 
 - (2)**从服务器获取数据的API** : 用于更新网页的一小部分是相当好用的。这个看似很小的细节能对网站的性能和行为产生巨大的影响 — 如果您只是更新一个股票列表或者一些可用的新故事而不需要从服务器重新加载整个页面将使网站或应用程序感觉更加敏感和“活泼”。使这成为可能的API包括[XMLHttpRequest](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest)和[Fetch API](https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API)。您也可能会遇到描述这种技术的术语Ajax。您可以在[Fetching data from the server](https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Client-side_web_APIs/Fetching_data)找到关于类似的API的更多信息。
@@ -39,7 +39,7 @@
 
 - (6) **客户端存储API** : 在Web浏览器中的使用变得越来越普遍 - 如果您想创建一个应用程序来保存页面加载之间的状态，甚至让设备在处于脱机状态时可用，那么在客户端存储数据将会是非常有用的。例如使用[Web Storage API](https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Storage_API)的简单的键 - 值存储以及使用[IndexedDB API](https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API)的更复杂的表格数据存储。
 
-#### 常见第三方API
+#### b、常见第三方API
 - 第三方API种类繁多; 下列是一些比较流行的你可能迟早会用到的第三方API:
   - The [Twitter API](https://dev.twitter.com/overview/documentation), 允许您在您的网站上展示您最近的推文等。
   - The Google Maps API[Google Maps API](https://developers.google.com/maps/) 允许你在网页上对地图进行很多操作（这很有趣，它也是Google地图的驱动器）。现在它是一整套完整的，能够胜任广泛任务的API。其能力已经被[Google Maps API Picker](https://developers.google.com/maps/documentation/api-picker)见证。
@@ -50,7 +50,7 @@
 
 ### 3、API如何工作？
 - 不同的JavaScript API以稍微不同的方式工作，但通常它们具有共同的特征和相似的主题。
-#### 它们是基于对象的
+#### a、它们是基于对象的
 - API使用一个或多个 [JavaScript objects](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects) 在您的代码中进行交互，这些对象用作API使用的数据（包含在对象属性中）的容器以及API提供的功能（包含在对象方法中）。
 - 让我们回到Geolocation API的例子 - 这是一个非常简单的API，由几个简单的对象组成：
   - [Geolocation](https://developer.mozilla.org/zh-CN/docs/Web/API/Geolocation), 其中包含三种控制地理数据检索的方法
@@ -127,7 +127,7 @@
 
 - 最后一块代码突出显示了您将在许多API中看到的两种常见模式。 首先，API对象通常包含构造函数，可以调用这些构造函数来创建用于编写程序的对象的实例。 其次，API对象通常有几个可用的options(如上面的myOptions对象)，可以调整以获得您的程序所需的确切环境(根据不同的环境,编写不同的Options对象)。 API构造函数通常接受options对象作为参数，这是您设置这些options的地方。
 
-#### 它们有可识别的入口点
+#### b、它们有可识别的入口点
 - 使用API时，应确保知道API入口点的位置。 在Geolocation API中，这非常简单 - 它是 `Navigator.geolocation` 属性, 它返回浏览器的 `Geolocation` 对象，所有有用的地理定位方法都可用。
 
 - 文档对象模型 (DOM) API有一个更简单的入口点 —它的功能往往被发现挂在 [Document](https://developer.mozilla.org/zh-CN/docs/Web/API/Document) 对象, 或任何你想影响的HTML元素的实例，例如
@@ -162,7 +162,7 @@
 
 - 注意：您可以在我们的[弹跳球演示](https://github.com/mdn/learning-area/blob/master/javascript/apis/introduction/bouncing-balls.html)中看到此代码的实际  运行情况  （ 也可以参阅它 [ 现场运行](https://mdn.github.io/learning-area/javascript/apis/introduction/bouncing-balls.html)）。
 
-#### 它们使用事件来处理状态的变化
+#### c、它们使用事件来处理状态的变化
 - 我们之前已经在课程中讨论了事件，在我们的[事件介绍](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events)文章中 - 详细介绍了客户端Web事件是什么以及它们在代码中的用法。
 - 一些Web API不包含事件，但有些包含一些事件。
 - 当事件触发时，允许我们运行函数的处理程序属性通常在单独的 “Event handlers”(事件处理程序) 部分的参考资料中列出。
@@ -193,20 +193,20 @@
 - 前五行指定了我们要获取的资源的位置，使用XMLHttpRequest() 构造函数创建请求对象的新实例  ，打开HTTP 的 GET 请求以取得指定资源，指定响应以JSON格式发送，然后发送请求。
 - 然后 onload 处理函数指定我们如何处理响应。 我们知道请求会成功返回，并在需要加载事件（如onload 事件）之后可用（除非发生错误），所以我们将包含返回的JSON的响应保存在superHeroes变量中，然后将其传递给两个不同的函数以供进一步处理。
 
-#### 它们在适当的地方有额外的安全机制
+#### d、它们在适当的地方有额外的安全机制
 - WebAPI功能受到与JavaScript和其他Web技术（例如[同源政策](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy)）相同的安全考虑 但是他们有时会有额外的安全机制。例如，一些更现代的WebAPI将只能在通过HTTPS提供的页面上工作，因为它们正在传输潜在的敏感数据（例如 [ 服务工作者](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API)  和  [推送](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)）。
 -另外，一旦调用WebAPI请求，用户就可以在您的代码中启用一些WebAPI请求权限。
 - 这些许可提示会被提供给用户以确保安全 - 如果这些提示不在适当位置，那么网站可能会在您不知情的情况下开始秘密跟踪您的位置，或者通过大量恼人的通知向您发送垃圾邮件。
 
 ## 操作文档
-### web浏览器的重要部分
+### 1、web浏览器的重要部分
 - window是载入浏览器的标签，在JavaScript中用[Window](https://developer.mozilla.org/zh-CN/docs/Web/API/Window)对象来表示，使用这个对象的可用方法，你可以返回窗口的大小（参见[Window.innerWidth](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerWidth)和[Window.innerHeight](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerHeight)），操作载入窗口的文档，存储客户端上文档的特殊数据（例如使用本地数据库或其他存储设备），为当前窗口绑定[event handler](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#A_series_of_fortunate_events)，等等。
 
 - navigator表示浏览器存在于web上的状态和标识（即用户代理）。在JavaScript中，用[Navigator](https://developer.mozilla.org/zh-CN/docs/Web/API/Navigator)来表示。你可以用这个对象获取一些信息，比如来自用户摄像头的地理信息、用户偏爱的语言、多媒体流等等。
 
 - document（在浏览器中用DOM表示）是载入窗口的实际页面，在JavaScript中用[Document](https://developer.mozilla.org/zh-CN/docs/Web/API/Document) 对象表示，你可以用这个对象来返回和操作文档中HTML和CSS上的信息。例如获取DOM中一个元素的引用，修改其文本内容，并应用新的样式，创建新的元素并添加为当前元素的子元素，甚至把他们一起删除。
 
-### 文档对象模型
+### 2、文档对象模型
 - 在浏览器标签中当前载入的文档用文档对象模型来表示。这是一个由浏览器生成的“树结构”，使编程语言可以很容易的访问HTML结构 — 例如浏览器自己在呈现页面时，使用它将样式和其他信息应用于正确的元素，而页面呈现完成以后，开发人员可以用JavaScript操作DOM。
 
 `<!DOCTYPE html>`
@@ -245,7 +245,7 @@
    - **兄弟节点**: DOM树中位于同一等级的节点。例如上面例子中，IMG和P是兄弟。
    - **文本节点**: 包含文字串的节点
 
-### 基本的DOM操作
+### 3、基本的DOM操作
 - 选择dom元素，并储存在一个变量中   
 
 `var link = document.querySelector('a');`
@@ -262,7 +262,7 @@
 
 - [Document.getElementsByTagName()](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/getElementsByTagName)，返回页面中包含的所有已知类型元素的数组。如<p>s, <a>。元素类型作为参数传递给函数，即`var elementRefArray = document.getElementsByTagName('p')`.
 
-### 创建并放置新的节点
+### 4、创建并放置新的节点
 
 `var para = document.createElement('p');`
 
@@ -274,7 +274,7 @@
 
 `linkPara.appendChild(text);`
 
-### 移动和删除元素
+### 5、移动和删除元素
 - 如果你想把具有内部链接的段落移到sectioin的底部，简单的做法是：
 
 `sect.appendChild(linkPara);`
@@ -288,7 +288,7 @@
 `linkPara.parentNode.removeChild(linkPara);`
 
 
-### 操作样式
+### 6、操作样式
 - **方式一**：是直接在想要动态设置样式的元素内部添加内联样式。这是用[HTMLElement.style](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/style)属性来实现。这个属性包含了文档中每个元素的内联样式信息。你可以设置这个对象的属性直接修改元素样式。
 
 `para.style.color = 'white';`
@@ -334,10 +334,89 @@
   - 第一种方式无需安装，适合简单应用，第二种方式更加正统（没有CSS和JavaScript的混合，没有内联样式，而这些被认为是不好的体验）。当你开始构建更大更具吸引力的应用时，你可能会更多地使用第二种方法，但这完全取决于你自己。
   - 使用JavaScript创建静态内容是毫无意义的 — 最好将其写入HTML，而不使用JavaScript。
 
-### 从Window对象中获取有用的信息
+### 7、从Window对象中获取有用的信息
+- 到目前为止，我们只真正看到使用[Node](https://developer.mozilla.org/zh-CN/docs/Web/API/Node)和[Document](https://developer.mozilla.org/zh-CN/docs/Web/API/Document) 特性来操纵文档，但是没有理由不能从其他来源获取数据并在UI中使用它。
 
+`<!DOCTYPE html>`
 
-### 一个动态的购物单
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<title>Window resize example</title>`
+
+    `<style>`
+
+      `body {`
+
+        `margin: 0;`
+
+      `}`
+
+      `div {`
+
+        `box-sizing: border-box;`
+
+        `width: 100px;`
+
+        `height: 100px;`
+
+        `background-image: url(bgtile.png);`
+
+        `border: 10px solid white;`
+
+      `}`
+
+    `</style>`
+
+  `</head>`
+
+  `<body>`
+
+    `<div></div>`
+
+    `<script>`
+
+    `// 获取这个div的引用，然后获取视窗（显示文档的内部窗口）的宽度和高度`
+
+        `var div = document.querySelector('div');`
+
+        `var WIDTH = window.innerWidth;`
+
+        `var HEIGHT = window.innerHeight;`
+
+    `// 动态地改变div的宽度和高度，使其等于视窗的宽度和高度。`
+
+        `div.style.width = WIDTH + 'px';`
+
+        `div.style.height = HEIGHT + 'px';`
+
+    `// 在我们调整窗口时，我们怎样用事件来调整div的大小？`
+
+        `window.onresize = function(){`
+
+            `WIDTH = window.innerWidth;`
+
+            `HEIGHT = window.innerHeight;`
+
+            `div.style.width = WIDTH + 'px';`
+
+            `div.style.height = HEIGHT = 'px';`
+
+        `}`
+
+    `</script>`
+
+  `</body>`
+
+`</html>`
+
+- 视窗（显示文档的内部窗口）的宽度和高度， 并存入变量中 — 这两个值包含在[Window.innerWidth](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerWidth) 和 [Window.innerHeight](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerHeight)属性中。
+- 在我们调整窗口时，我们怎样用事件来调整div的大小？ [Window](https://developer.mozilla.org/zh-CN/docs/Web/API/Window)对象有一个称为resize的可用事件。每次窗口调整大小时都会触发该事件 — 我们可以通过[Window.onresize](https://developer.mozilla.org/zh-CN/docs/Web/API/GlobalEventHandlers/onresize) 事件处理程序来访问它，并返回每次改变大小的代码。
+
+### 8、一个动态的购物单
 `<!DOCTYPE html>`
 
 `<html>`
@@ -458,5 +537,11 @@
 
 `</html>`
 
-
+### 9、另见
+- 你还可以使用更多的特性来操作文档，检查一些参考，看看你能发现些什么？
+  - [Document](https://developer.mozilla.org/zh-CN/docs/Web/API/Document)
+  - [Window](https://developer.mozilla.org/zh-CN/docs/Web/API/Window)
+  - [Node](https://developer.mozilla.org/zh-CN/docs/Web/API/Node)
+  - [HTMLElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement), [HTMLInputElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement), [HTMLImageElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLImageElement), etc.
+- (MDN上有完整的Web API 列表，参见[Web API index](https://developer.mozilla.org/en-US/docs/Web/API) !)
 
