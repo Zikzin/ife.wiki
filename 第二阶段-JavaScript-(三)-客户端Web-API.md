@@ -561,3 +561,38 @@
 ## 2、基本的Ajax请求
 ### （1）XMLHttpRequest
 - XMLHttpRequest （通常缩写为XHR）现在是一个相当古老的技术 - 它是在20世纪90年代后期由微软发明的，并且已经在相当长的时间内跨浏览器进行了标准化。
+  - 1、为例子做些准备, 将 [ajax-start.html](https://github.com/mdn/learning-area/blob/master/javascript/apis/fetching-data/ajax-start.html) 和四个文本文件 — [verse1.txt](https://github.com/mdn/learning-area/blob/master/javascript/apis/fetching-data/verse1.txt), [verse2.txt](https://github.com/mdn/learning-area/blob/master/javascript/apis/fetching-data/verse2.txt), [verse3.txt](https://github.com/mdn/learning-area/blob/master/javascript/apis/fetching-data/verse3.txt),  [verse4.txt](https://github.com/mdn/learning-area/blob/master/javascript/apis/fetching-data/verse4.txt) 
+
+  - 2、在 `<script>` 的内部, 添加下面的代码. 将 `<select>` 和 `<pre>` 元素的引用存储到变量中, 并定义一个 onchange 事件处理函数，可以在select的值改变时， 将其值传递给 `updateDisplay()` 函数作为参数。
+
+`var verseChoose = document.querySelector('select');`
+
+`var poemDisplay = document.querySelector('pre');`
+
+`verseChoose.onchange = function() {`
+
+  `var verse = verseChoose.value;`
+
+  `updateDisplay(verse);`
+
+`};`
+
+  - 3、定义 `updateDisplay()` 函数
+
+`function updateDisplay(verse) {`
+
+`};`
+
+  - 4、我们将通过构造一个  指向我们要加载的文本文件的相对URL  来启动我们的函数, 因为我们稍后需要它. 任何时候 `<select>` 元素的值都与所选的 `<option>` 内的文本相同 (除非在值属性中指定了不同的值) — 例如 "Verse 1". 相应的诗歌文本文件是 "verse1.txt", 并与HTML文件位于同一目录中, 因此只需要文件名即可。
+    但是，Web服务器往往是区分大小写的，文件名没有空格。 要将“Verse 1”转换为“verse1.txt”，我们需要将V转换为小写，删除空格，并在末尾添加.txt。  这可以通过 `replace()`, `toLowerCase()`, 和 简单的 string concatenation 来完成. 在 `updateDisplay()` 函数中添加以下代码:
+
+`verse = verse.replace(" ", "");`
+
+`verse = verse.toLowerCase();`
+
+`var url = verse + '.txt';`
+
+  - 5、要开始创建XHR请求，您需要使用 `XMLHttpRequest()` 的构造函数创建一个新的请求对象。 你可以把这个对象叫做你喜欢的任何东西, 但是我们会把它叫做 request 来保持简单. 在之前的代码中添加以下内容: `var request = new XMLHttpRequest();`
+
+
+
