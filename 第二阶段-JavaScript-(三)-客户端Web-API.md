@@ -545,3 +545,19 @@
   - [HTMLElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement), [HTMLInputElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement), [HTMLImageElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLImageElement), etc.
 - (MDN上有完整的Web API 列表，参见[Web API index](https://developer.mozilla.org/en-US/docs/Web/API) !)
 
+# 从服务器获取数据
+## 1、这里有什么问题?
+- 想更新网页的任何部分，例如显示一套新的产品或者加载一个新的页面，你需要再一次加载整个页面。这是非常浪费的并且导致了差的用户体验尤其是现在的页面越来越大且越来越复杂。
+###（1）Ajax开始
+- 这导致了创建允许网页请求小块数据（例如 [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), XML, [JSON](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON), 或纯文本) 和 仅在需要时显示它们的技术，从而帮助解决上述问题。
+- 通过使用诸如 [XMLHttpRequest ](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest)之类的API或者 — 最近以来的 [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) 来实现. 这些技术允许网页直接处理对服务器上可用的特定资源的 [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) 请求，并在显示之前根据需要对结果数据进行格式化。
+- 注意：在早期，这种通用技术被称为Asynchronous JavaScript and XML（Ajax）， 因为它倾向于使用`XMLHttpRequest` 来请求XML数据。 但通常不是这种情况 (你更有可能使用 [XMLHttpRequest](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest) 或 Fetch 来请求JSON), 但结果仍然是一样的，术语“Ajax”仍然常用于描述这种技术。
+- Ajax模型包括使用Web API作为代理来更智能地请求数据，而不仅仅是让浏览器重新加载整个页面。
+- 意义：
+  - 页面更新速度更快，您不必等待页面刷新，这意味着该网站体验感觉更快，响应更快。
+  - 每次更新都会下载更少的数据，这意味着更少地浪费带宽。在宽带连接的桌面上这可能不是一个大问题，但是在移动设备和发展中国家没有无处不在的快速互联网服务是一个大问题。
+- 为了进一步提高速度，有些网站还会在**首次请求时将资产和数据存储在用户的计算机上**，这意味着在后续访问中，他们将使用本地版本，而不是在首次加载页面时下载新副本。 内容仅在更新后从服务器重新加载。
+
+## 2、基本的Ajax请求
+### （1）XMLHttpRequest
+- XMLHttpRequest （通常缩写为XHR）现在是一个相当古老的技术 - 它是在20世纪90年代后期由微软发明的，并且已经在相当长的时间内跨浏览器进行了标准化。
