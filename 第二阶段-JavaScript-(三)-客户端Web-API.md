@@ -593,6 +593,297 @@
 `var url = verse + '.txt';`
 
   - 5、要开始创建XHR请求，您需要使用 `XMLHttpRequest()` 的构造函数创建一个新的请求对象。 你可以把这个对象叫做你喜欢的任何东西, 但是我们会把它叫做 request 来保持简单. 在之前的代码中添加以下内容: `var request = new XMLHttpRequest();`
+  - 6、接下来，您需要使用[open()](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/open)方法来指定用于从网络请求资源的[ HTTP request method](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods) , 以及它的URL是什么。我们将在这里使用 GET 方法, 并将URL设置为我们的 url 变量. 在你上面的代码中添加以下代码:`request.open('GET', url);`
+  - 7、接下来，我们将设置我们期待的响应类型 —  这是由请求的 [responseType ](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/responseType)属性定义的 — 作为 text.  这并不是绝对必要的 — XHR默认返回文本 —但如果你想在以后获取其他类型的数据，养成这样的习惯是一个好习惯. 接下来添加: `request.responseType = 'text';`
+  - 8、从网络获取资源是一个 asynchronous "异步" 操作, 这意味着您必须等待该操作完成（例如，资源从网络返回），然后才能对该响应执行任何操作，否则会出错,将被抛出错误。 XHR允许你使用它的 onload 事件处理器来处理这个事件 — 当onload 事件触发时（当响应已经返回时）这个事件会被运行。 发生这种情况时， response 数据将在XHR请求对象的响应属性中可用。
+  - 9、在后面添加以下内容.  你会看到，在 onload 事件处理程序中，我们将 poemDisplay  ( [<pre>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/pre) 元素 ) 的  [textContent](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) 设置为 [request.response](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/response) 属性的值。
 
+`request.onload = function() {`
+
+  `poemDisplay.textContent = request.response;`
+
+`};`
+
+  - 10、以上都是XHR请求的设置 — 在我们告诉它之前，它不会真正运行，这是通过 [send()](https://developer.mozilla.org/zh-CN/docs/Web/API/XMLHttpRequest/send) 完成的. 
+  - 11、这个例子中的一个问题就是它首次加载时不会显示任何诗。 为了解决这个问题，在代码的底部添加以下两行 (正好在关闭的 </script> 标签之上) 默认加载第1节，并确保 [<select>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/select) 元素始终显示正确的值：
+
+`updateDisplay('Verse 1');`
+
+`verseChoose.value = 'Verse 1';`
+
+
+### （2）Fetch
+- Fetch API基本上是XHR的一个现代替代品——它是最近在浏览器中引入的，它使异步HTTP请求在JavaScript中更容易实现，对于开发人员和在Fetch之上构建的其他API来说都是如此。
+- 将`updateDisplay()` 里的XHR代码:
+
+`var request = new XMLHttpRequest();`
+
+`request.open('GET', url);`
+
+`request.responseType = 'text';`
+
+`request.onload = function() {`
+
+  `poemDisplay.textContent = request.response;`
+
+`};`
+
+`request.send();`
+
+
+- 替换成Fetch
+
+`fetch(url).then(function(response) {`
+
+  `response.text().then(function(text) {`
+
+    `poemDisplay.textContent = text;`
+
+  `});`
+
+`});`
+
+- 那么Fetch代码中发生了什么呢?
+  - 首先，我们调用了`fetch()`方法，将我们要获取的资源的URL传递给它。这相当于现代版的XHR中的`request.open()`,另外，您不需要任何等效的`send()`方法。
+  - 然后，你可以看到`.then()`方法连接到了`fetch()`末尾-这个方法是`Promises`的一部分，是一个用于执行异步操作的现代JavaScript特性。`fetch()`返回一个promise，它将解析从服务器发回的响应。我们使用`then()`来运行一些后续代码，这是我们在其内部定义的函数。这相当于XHR版本中的`onload`事件处理程序。
+  - 当`fetch()` promise 解析时，这个函数会自动将响应从服务器传递给参数。在函数内部，我们获取响应并运行其`text()`方法。这基本上将响应作为原始文本返回，这相当于在XHR版本中的`responseType = 'text'`。
+  - 你会看到 `text()` 也返回了一个 promise, 所以我们连接另外一个 `.then()` 到它上面, 在其中我们定义了一个函数来接收 `text()` promise解析的生文本。
+  - 在promise的函数内部，我们做的和在XHR版本中差不多— 设置 `<pre>` 元素的文本内容为text的值。
+
+- 完整例子（在server端运行才能运行XHR请求）
+
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">`
+
+    `<meta name="viewport" content="width=device-width">`
+
+    `<title>Ajax starting point</title>`
+
+    `<style>`
+
+      `html, pre {`
+
+        `font-family: sans-serif;`
+
+      `}`
+
+      `body {`
+
+        `width: 500px;`
+
+        `margin: 0 auto;`
+
+        `background-color: #ccc;`
+
+      `}`
+
+      `pre {`
+
+        `line-height: 1.5;`
+
+        `letter-spacing: 0.05rem;`
+
+        `padding: 1rem;`
+
+        `background-color: white;`
+
+      `}`
+
+      `label {`
+
+        `width: 200px;`
+
+        `margin-right: 33px;`
+
+      `}`
+
+      `select {`
+
+        `width: 350px;`
+
+        `padding: 5px;`
+
+      `}`
+
+    `</style>`
+
+    `<!--[if lt IE 9]>`
+
+      `<script 
+src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
+
+</script>`
+
+    `<![endif]-->`
+
+  `</head>`
+
+  `<body>`
+
+    `<h1>Ajax starting point</h1>`
+
+    `<form>`
+
+      `<label for="verse-choose">Choose a verse</label>`
+
+      `<select id="verse-choose" name="verse-choose">`
+
+        `<option>Verse 1</option>`
+
+        `<option>Verse 2</option>`
+
+        `<option>Verse 3</option>`
+
+        `<option>Verse 4</option>`
+
+      `</select>`
+
+    `</form>`
+
+    `<h2>The Conqueror Worm, <em>Edgar Allen Poe, 1843</em></h2>`
+
+    `<pre></pre>`
+
+    `<script>`
+
+      `var verseChoose = document.querySelector('select');`
+
+      `var poemDisplay = document.querySelector('pre');`
+
+      `verseChoose.onchange = function(){`
+
+        `var verse = verseChoose.value;`
+
+        `updateDisplay(verse);`
+
+      `}`
+
+      `function updateDisplay(verse){`
+
+        `verse = verse.replace(' ','');`
+
+        `verse = verse.toLowerCase();`
+
+        `var url = verse + '.txt';`
+
+      `}`
+
+    `// XHR ++#EW45to\*/`
+
+      `// var request = new XMLHttpRequest();`
+
+      `// request.open('GET', url);`
+
+      `// request.responseType = 'text';`
+
+
+      `// request.onload = function(){`
+
+      `//   poemDisplay.textContent = request.response;`
+
+      `// }`
+
+      `// request.send();`
+
+    `// Fetch`
+
+      `fetch(url).then(function(response){`
+
+        `response.text().then(function(text){`
+
+          `poemDisplay.textContent = text;`
+
+        `})`
+
+      `})`
+
+      `updateDisplay('Verse 1');`
+
+      `verseChoose.value = 'Verse 1';`
+
+    `</script>`
+
+  `</body>`
+
+`</html>`
+
+
+### (3)关于promises
+- 大多数现代的JavaScript api都是基于promises的。
+
+`fetch(url).then(function(response) {`
+
+  `response.text().then(function(text) {`
+
+    `poemDisplay.textContent = text;`
+
+  `});`
+
+`});`
+
+  - 第一行是说‘’获取位于url里的资源`(fetch(url))`‘’和“然后当promise解析后运行指定的函数`(.then(function() { ... }))`”。"解析"的意思是"在将来某一时刻完成指定的操作"。在本例中，指定的操作是从指定的URL(使用HTTP请求)获取资源，并返回对我们执行某些操作的响应。
+  - 实际上，传递给 `then()` 是一段不会立即执行的代码 — 而是当返回响应时代码会被运行。注意，你还可以选择把你的 promise 保存到一个变量里, 链接 `.then()` 在相同的位置。下面的代码会做相同的事情。
+
+`var myFetch = fetch(url);`
+
+`myFetch.then(function(response) {`
+
+  `response.text().then(function(text) {`
+
+    `poemDisplay.textContent = text;`
+
+  `});`
+
+`});`
+
+ - 因为方法 fetch() 返回一个解析HTTP响应的promise, 你在 .then() 中定义的任何函数会被自动给与一个响应作为一个参数。你可以给这个参数取任何名字，以下的例子依然可以实现：（例子里把response参数叫做狗饼干---'dogBiscuits'=狗饼干）但是把参数叫做描述其内容的名字更有意义。
+
+`fetch(url).then(function(dogBiscuits) {`
+
+  `dogBiscuits.text().then(function(text) {`
+
+    `poemDisplay.textContent = text;`
+
+  `});`
+
+`});`
+
+- `function(response) {`
+
+  `response.text().then(function(text) {`
+
+    `poemDisplay.textContent = text;`
+
+  `});`
+
+`}`
+
+  - response 对象有个 `text()`方法, 获取响应主体中的原始数据a并把它转换成纯文本, 那时我们想要的格式。它也返回一个promise (解析结果文本字符串), 所以这里我们再使用 `.then()`, 在里面我们再定义一个操作文本字符串的函数。我们设置诗歌的 `<pre>` 元素的 textContent 属性和这个文本字符串相同, 这样就非常简单地解决了。
+ - 值得注意的是你可以直接将promise块 (`.then()`块, 但也有其他类型) 链接到另一个的尾部, 顺着链条将每个块的结果传到下一个块。 这使得promises非常强大。
+ - 下面的代码块和我们原始的例子做的是相同的事, 但它是不同的写法:
+
+`fetch(url).then(function(response) {`
+
+  `return response.text()`
+
+`}).then(function(text) {`
+
+  `poemDisplay.textContent = text;`
+
+`});`
+
+ - 很多开发者更喜欢这种样式, 因为它更扁平并且按理说对于更长的promise链它更容易读 — 每一个promise(承诺）接续上一个promise，而不是在上一个promise的里面(会使得整个代码笨重起来，难以理解）。以上两种写法还有一个不同的地方是我们在response.text()  语句之前得包含一个 return  语句, 用来把这一部分的结果传向promise链的下一段。
+
+### (4)你应该用哪种方法呢?
+- 这完全取决于你正在干的项目是啥样。XHR已经面世非常之久，现在已经有了相当棒的跨浏览器支持。然而对于网页平台来说，Fetch和Promise是新近的产物，除了IE和Safari浏览器不支持，别的浏览器大多提供了支持。（现在Safari也即将为fetch和promise提供支持）。
+
+- 如果你的项目需要支持年代久远的浏览器，那么使用XHR可能会更爽一些。如果你的项目比较激进而且你根本不管老版的浏览器吃不吃这套，那就选择Fetch吧老铁。
+
+- 话说回来，咱倒真应该两者都学学——因为使用IE浏览器的人们在变少，Fetch会变得越来越流行（事实上IE已经没人管了，因为微软Edge浏览器的受宠），但在所有浏览器彻底支持Fetch之前，你可能还得和XHR纠缠一阵子。
 
 
