@@ -886,4 +886,56 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 - 话说回来，咱倒真应该两者都学学——因为使用IE浏览器的人们在变少，Fetch会变得越来越流行（事实上IE已经没人管了，因为微软Edge浏览器的受宠），但在所有浏览器彻底支持Fetch之前，你可能还得和XHR纠缠一阵子。
 
+# 第三方API
+- 学习了解第三方API的运作方式
+- 如何运用它们来提高网站性能
+## 一、什么是第三方API?
+- 第三方API是由第三方（通常是Facebook，Twitter或Google等公司）提供的API，允许您通过JavaScript访问其功能，并在您自己的站点上使用它
+### 1、它们植根于第三方服务器
+- 浏览器API在浏览器构建之初就存在 — 用JavaScript就可以立即访问它们。第三方API，从某种角度讲，是植根于第三方服务器上的。要通过 JavaScript获取它们，您首先需要链接到其功能接口上并使其在您的页面上生效。通常来说，这首先需要您通过一个 <script> 元素连接到第三方服务器所开放的JavaScript库。
+
+`<script type="text/javascript" src="https://maps.google.com/maps/api/js?key=AIzaSyDDuGt0E5IEGkcE6ZfrKfUtE9Ko_de66pA"></script>`
+
+- 然后您便可使用该库中可用的对象了，如:
+
+`var latlng = new google.maps.LatLng(position.coords.latitude,position.coords.longitude);`
+
+`var myOptions = {`
+
+  `zoom: 8,`
+
+  `center: latlng,`
+
+  `mapTypeId: google.maps.MapTypeId.TERRAIN,`
+
+  `disableDefaultUI: true`
+
+`}`
+
+`var map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);`
+
+- 代码中我们用 google.maps.LatLng() 构造器创建了一个新的 LatLng 对象，它包含了我们想展示的地址的纬度和经度，作为一个Geolocation API返回。然后，我们创建了包含这个对象，和其他有关地图显示信息的选项对象(myOptions) 。最后，用 google.maps.Map() 构造器创建了map对象，它接受网页元素（地图展示处）和选项对象两个参数。
+
+- 以上就是用 Google Maps API 建立一个简单地图所需要的所有信息。所有复杂的工作都全由你所连接的第三方服务器处理,包括展示正确地理位置的地图块，等等。
+
+
+### 2、权限的不同处理方式
+- 浏览器api的安全性通常是通过权限提示来处理的。这样做的目的是为了让用户知道他们访问的网站上发生了什么，并且不太可能成为恶意使用API的人的受害者。
+- 第三方API有一个稍微不同的权限系统——它们倾向于使用关键代码来允许开发人员访问API功能。如：谷歌地图API库的URL
+
+`https://maps.google.com/maps/api/js?key=AIzaSyDDuGt0E5IEGkcE6ZfrKfUtE9Ko_de66pA`
+
+- URL末尾提供的URL参数是一个开发人员密钥——应用程序的开发人员必须应用它来获取一个密钥，然后以一种特定的方式将其包含在代码中，以允许访问API的功能。对于谷歌映射(以及其他谷歌api)，您可以在谷歌云平台上申请一个密钥。
+
+# 绘图
+- 浏览器包含一些非常强大的图形编程工具，如：[SVG](https://developer.mozilla.org/zh-CN/docs/Web/SVG)、[Canvas](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API)、[WebGL](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API)
+- 学习 JavaScript 在 <canvas> 元素中绘图的基础知识。
+## 一、网络图形
+- 当浏览器开始支持 HTML 画布元素 <canvas> 和相关的 Canvas API（由苹果公司在 2004 年前后发明，后来其他的浏览器开始跟进）
+-大约在 2006 - 2007 年，Mozilla 开始测试 3D 画布。后来演化为 WebGL，它获得了各大浏览器厂商的认可，于是大约在 2009 - 2010 年间得到了标准化。WebGL 可以让你在 web 浏览器中生成真正的 3D 图形。
+- 画布的基本功能有良好的跨浏览器支持。以下是例外：IE 8 及以下不支持 2D 画布，IE 11 及以下不支持WebGL。
+
+## 二、开始使用 `<canvas>`
+### 1、创建画布并确定尺寸
+
 
