@@ -1094,9 +1094,9 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 `ctx.fill();`
 
-#### **画线**
+#### (1)画线
 - 在画布上绘制一个等边三角形。
-  - 首先，在代码底部添加下面的辅助函数。它可以将角度换算为弧度，在为 JavaScript 提供角度值时非常实用，JS 基本上只接受弧度值，而人类更习惯用角度值。
+- 1、首先，在代码底部添加下面的辅助函数。它可以将角度换算为弧度，在为 JavaScript 提供角度值时非常实用，JS 基本上只接受弧度值，而人类更习惯用角度值。
 
 `function degToRad(degrees) {`
 
@@ -1104,7 +1104,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 `};`
 
-  - 2、在画布模板添加下面的内容。此处为我们为三角形设置了颜色，准备绘制，然后将钢笔移动至 (50, 50)（没有绘制任何内容）。然后准备在新的坐标开始绘制三角形。
+- 2、在画布模板添加下面的内容。此处为我们为三角形设置了颜色，准备绘制，然后将钢笔移动至 (50, 50)（没有绘制任何内容）。然后准备在新的坐标开始绘制三角形。
 
 `ctx.fillStyle = 'rgb(255, 0, 0)';`
 
@@ -1113,7 +1113,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 `ctx.moveTo(50, 50);`
 
 
-  - 3、接下来在脚本中添加以下代码：
+- 3、接下来在脚本中添加以下代码：
 
 `ctx.lineTo(150, 50);`
 
@@ -1126,7 +1126,298 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 `ctx.fill();`
 
 - 逐行解释：
-  - 首先绘制一条直线，终点坐标为 (150, 50)。此时路径沿 x 轴向右行走 100 像素。
-  - 用三角函数来计算等边三角形的高。我们要绘制的三角形是朝下的。
+   - 首先绘制一条直线，终点坐标为 (150, 50)。此时路径沿 x 轴向右行走 100 像素。
+   - 用三角函数来计算等边三角形的高。我们要绘制的三角形是朝下的。等边三角形每个角均为 60°，为计算高的值，我们可以将三角形从正中心分割为两个直角三角形，每个直角三角形的三个角分别为 90°、60°、30°。对于边：
+   - 最长的边称为 斜边。
+   - 紧挨 60° 角的边称为 临边，显然地，它的长度是刚才绘制的线的一半，即 50 像素。
+   - 60° 角对面的边称为 对边，即三角形的高，需要计算得到。
+   - 通过基本三角函数可得：临边长度乘以角的正切等于对边长度。于是可得三角形的高为 `50 * Math.tan(degToRad(60))`。由于 `Math.tan()` 接受数值的单位为弧度，于是我们用刚才的` degToRad()` 函数将 60° 换算为弧度。
+- 4、有了三角形的高，我们来绘制另一条线，终点坐标为 `(100, 50+triHeight)`。X 坐标值很简单，应在刚才绘制的水平线两顶点正中间位置。Y 值应为 50 加上三角形的高，因为高即三角形底边到顶点的距离
+- 5、下一条线的终点坐标为绘制整个三角形的起点坐标。
+- 6、最后，运行 `ctx.fill()` 来终止路径，并为图形填充颜色。
 
+#### (2)画圆
+- 可在画布中绘制圆的方法—— [arc()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/arc) ，通过连续的点来绘制整个圆或者弧（arc，即局部的圆）。
+- 1、在代码中添加以下几行，以向画布中添加一条弧。
 
+`ctx.fillStyle = 'rgb(0, 0, 255)';`
+
+`ctx.beginPath();`
+
+`ctx.arc(150, 106, 50, degToRad(0), degToRad(360), false);`
+
+`ctx.fill();`
+  
+  - `arc()` 函数有六个参数。前两个指定圆心的位置坐标，第三个是圆的半径，第四、五个是绘制弧的起、止角度（给定 0° 和 360° 便能绘制一个完整的圆），第六个是绘制方向（false 是顺时针，true 是逆时针）。
+  - 注：0° 设定为水平向右。
+- 2、我们再来画一条弧：
+
+`ctx.fillStyle = 'yellow';`
+
+`ctx.beginPath();`
+
+`ctx.arc(200, 106, 50, degToRad(-45), degToRad(45), true);`
+
+`ctx.lineTo(200, 106);`
+
+`ctx.fill();`
+
+- 模式基本一样，但有两点不同：
+  - 将 arc() 的最后一个参数设置为 true，意味着弧将逆时针绘制，也就意味着即使起、止角度分别设置为 -45°、45°，我们还是得到了区域外的一条 270° 的弧。如果把 true 改为false 重新运行，将得到 90° 的弧。
+  - 在调用 fill() 前，我们绘制了一条终点为圆心的直线。然后我们就渲染出一个惟妙惟肖的吃豆人模型。如果删除这条线（试试呗）再重新运行代码，你只能得到一个起止点间被砍掉一块的圆。这向我们展示了画布的另一个重要事项：如果要填充一个未完成（也就是没有首尾相接）的路径，浏览器将在起、止点件绘制一条直线，然后直接填充。
+
+- learn more: [用画布绘图](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes) 入门课程
+
+#### (3)文本
+- 以下两个函数用于绘制文本：
+  - [fillText() ](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/fillText)：绘制有填充色的文本。
+  - [strokeText()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/strokeText)：绘制文本外边框（描边）
+- 这两个函数有三个基本的参数：需要绘制的文字、**文本框**（顾名思义，围绕着需要绘制文字的方框）左上顶点的X、Y坐标。
+- 还有一系列帮助控制文本渲染的属性：比如用于指定字体族、字号的 [font](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/font)，它的值和语法与 CSS 的 [font](https://developer.mozilla.org/zh-CN/docs/Web/CSS/font) 属性一致。
+- 在 JS 代码底部添加以下内容：
+
+`ctx.strokeStyle = 'white';`
+
+`ctx.lineWidth = 1;`
+
+`ctx.font = '36px arial';`
+
+`ctx.strokeText('Canvas text', 50, 50);`
+
+`ctx.fillStyle = 'red';`
+
+`ctx.font = '48px georgia';`
+
+`ctx.fillText('Canvas text', 50, 150);`
+
+  - 将绘制两行文字，一行描边文字一行填充颜色的文字
+
+-  [绘制文本](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API/Tutorial/Drawing_text) 获得关于画布文本选项的更多信息
+
+#### (4)在画布上绘制图片
+- 可在画布上渲染外部图片，简单图片文件、视频帧、其他画布内容都可以。这里我们只考虑简单图片文件的情况：
+- 1、 [drawImage()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/drawImage) 方法可将图片绘制在画布上。 最简单的版本需要三个参数：需要渲染的图片、图片左上角的X、Y坐标。
+- 2、将图片源嵌入画布中，代码如下：
+
+ `var image = new Image();`
+
+ `image.src = 'firefox.png';`
+
+ - 这里使用 [Image()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLImageElement/Image) 构造器创建了一个新的 [HTMLImageElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLImageElement)对象。返回对象的类型与非空 [<img>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/img) 元素的引用是一致的。然后将它的 [src](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/img#attr-src) 属性设置为 Firefox 的图标。此时浏览器将开始载入这张图片。
+- 3、这次我们尝试用 `drawImage()` 函数来嵌入图片，应确保图片先载入完毕，否则运行会出错。可以通过 onload 事件处理器来达成，该函数只在图片调用完毕后才会调用。在上文代码末尾添加以下内容：
+
+`image.onload = function() {`
+
+  `ctx.drawImage(image, 50, 50);`
+
+`}`
+
+- 4、还有更多方式。如果仅需要显示图片的某一部分，或者需要改变尺寸，该怎么做呢？复杂版本的 `drawImage()` 可解决这两个问题。请更新 `ctx.drawImage()` 一行代码为：
+
+`ctx.drawImage(image, 20, 20, 185, 175, 50, 50, 185, 175);`
+
+ - 第一个参数不变，为图片引用
+ - 参数 2、3 表示裁切部分左上顶点的坐标，参考原点为原图片本身左上角的坐标。原图片在该坐标左、上的部分均不会绘制出来。
+ - 参数 4、5 表示裁切部分的长、宽。
+ - 参数 6、7 表示裁切部分左上顶点在画布中的位置坐标，参考原点为画布左上顶点。
+ - 参数 8、9 表示裁切部分在画布中绘制的长、宽。本例中绘制时与裁切时面积相同，你也可以定制绘制的尺寸。
+
+## 四、循环和动画
+### 1、 创建一个循环
+- 不学习动画你就无法体会画布的强大。画布是提供可编程图形的。
+- 在画布中使用循环是件有趣的事，你可以在 for 循环中运行画布命令，和其他 JS 代码一样。
+
+- 1.在画布模板js末尾创建新方法[translate()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/translate)，可用于移动画布的原点。
+
+  - `ctx.translate(width/2, height/2);`
+
+  - 这会使原点 (0, 0) 从画布左上顶点移动至画布正中心。这个功能在许多场合非常实用，就像本示例，我们的绘制操作都是围绕着画布的中心点展开的。
+
+- 2、在 JS 代码末尾添加以下内容：
+
+`function degToRad(degrees) {`
+
+  `return degrees * Math.PI / 180;`
+
+`};`
+
+`function rand(min, max) {`
+
+  `return Math.floor(Math.random() * (max-min+1)) + (min);`
+
+`}`
+
+`var length = 250;`
+
+`var moveOffset = 20;`
+
+`for(var i = 0; i < length; i++) {`
+
+`}`
+
+ - 这里我们实现了一个与上文三角形示例中相同的 `degToRad()` 函数、一个返回给定范围内随机数` rand() `函数、length 和 moveOffset 变量（见下文），以及一个空的 for 循环。
+- 4、此处的理念是利用 for 循环在画布上循环迭代绘制好玩儿的内容。请将以下代码添加进 for 循环中：
+
+`ctx.fillStyle = 'rgba(' + (255-length) + ', 0, ' + (255-length) + ', 0.9)';`
+
+`ctx.beginPath();`
+
+`ctx.moveTo(moveOffset, moveOffset);`
+
+`ctx.lineTo(moveOffset+length, moveOffset);`
+
+`var triHeight = length/2 * Math.tan(degToRad(60));`
+
+`ctx.lineTo(moveOffset+(length/2), moveOffset+triHeight);`
+
+`ctx.lineTo(moveOffset, moveOffset);`
+
+`ctx.fill();`
+
+`length--;`
+
+`moveOffset += 0.7;`
+
+`ctx.rotate(degToRad(5));`
+
+- 在每次迭代中：
+  - 设置 fillStyle 为略透明的紫色渐变色。渐变由每次迭代时 length 值的改变实现。随着循环的运行， length 值逐渐变小，从而使连续的三角形颜色逐渐变亮。
+  - 开始路径。
+  - 将钢笔移动至坐标 (moveOffset, moveOffset)；该变量定义了每次要绘制新三角形时需要移动的距离。
+  - 画一条直线，终点坐标为 (moveOffset+length, moveOffset)。即一条长度为 length 与 X 轴平行的线。
+  - 计算三角形的高，方法同上。
+  - 向三角形底部顶点方向绘制一条直线，然后向三角形的起始点绘制一条直线。
+  - 调用 `fill()` 为三角形填充颜色。
+  - 更新次序变量，准备绘制下一个三角形。length 的值减一，使三角形每次迭代都变小一些；小幅增加 moveOffset 的值，使得下一个三角形略微错位；用一个新函数 [rotate()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/rotate) 来旋转整块画布，在绘制下个三角形前画布旋转 5°。
+
+### 2、动画
+- 在重度画布应用（比如游戏或实时可视化）中恒定循环是至关重要的支持组件。如果期望画布显示的内容像一部电影，屏幕最好能够以 60 帧每秒的刷新率实时更新，这样人眼看到的动作才更真实、更平滑。
+- 一些 JavaScript 函数可以让函数在一秒内重复运行多次，这里最适合的就是 [window.requestAnimationFrame()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame)。它只取一个参数，即每帧要运行的函数名。
+- 下一次浏览器准备好更新屏幕时，将会调用你的函数。如果你的函数向动画中绘制了更新内容，则在函数结束前再次调用 requestAnimationFrame()，动画循环得以保留。
+- 只有在停止调用 requestAnimationFrame() 时，或 requestAnimationFrame() 调用后、帧调用前调用了 window.cancelAnimationFrame() 时，循环才会停止。
+- **注**：动画结束后在主代码中调用 cancelAnimationFrame() 是良好习惯，可以确保不再有等待运行的更新。
+- 浏览器自行处理诸如“使动画匀速运行”、“避免在不可见的内容浪费资源”等复杂细节问题。
+- “弹球”示例。以下是让弹球持续运行的循环代码：
+
+`function loop() {`
+
+  `ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';`
+
+  `ctx.fillRect(0, 0, width, height);`
+
+  `while(balls.length < 25) {`
+
+    `var ball = new Ball();`
+
+    `balls.push(ball);`
+
+  `}`
+
+  `for(i = 0; i < balls.length; i++) {`
+
+    `balls[i].draw();`
+
+    `balls[i].update();`
+
+    `balls[i].collisionDetect();`
+
+  `}`
+
+  `requestAnimationFrame(loop);`
+
+`}`
+
+`loop();`
+
+- 我们在代码底部运行了一次 `loop()` 函数，它启动了整个循环，绘制了第一帧动画。接着 `loop()` 函数接管了`requestAnimationFrame(loop)` 的调用工作，即运行下一帧、再下一帧……的动画。
+- 请注意每一帧我们都整体清除画布并重新渲染所有内容。（每帧创建一个新球（25 个封顶），然后绘制每个球，更新它们的位置，检查是否撞到了其它球。）向画布中绘制的新图形不能像DOM 元素那样单独操作。你无法再画布中单独操作某一个球，因为只要绘制完毕了，它就是画布的一部分，而不是一个单独的球。你需要擦除再重画，可以将整帧擦除再重画整个画面，也可通过编程选择最小的部分进行擦除和重画。
+- **一般地，在画布上制作动画需要以下步骤**：
+  - 1、清除画布内容（可用 [fillRect()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/fillRect) 或 [clearRect()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/clearRect)）。
+  - 2、（在需要时）用 [save()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/save) 保存状态。（在进行下一步前保存所更新的设置，一般在复杂环境中用到）
+  - 3、绘制动画图形。
+  - 4、使用 [restore()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/restore) 恢复第 2 步中保存的状态。
+  - 5、调用 requestAnimationFrame() 准备下一帧动画。
+- 注：save() 和 restore() 这里暂不展开，可以访问 [变形](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Transformations) 教程（及后续内容）来获取详细信息。
+
+### 3、一个简单的人物动画
+- 1、画布模板，下载 [walk-right.png](https://github.com/mdn/learning-area/blob/master/javascript/apis/drawing-graphics/loops_animation/walk-right.png) 并放在同一文件夹。
+- 2、在 JS 代码末尾添加下面一行，再次将画布的原点设置为中心点。
+
+`ctx.translate(width/2, height/2);`
+
+- 3、创建一个新的 HTMLImageElement 对象，把它的 src 设置为所需图片，添加一个 onload 事件处理器，使 draw() 函数在图片载入后触发。
+
+`var image = new Image();`
+
+`image.src = 'walk-right.png';`
+
+`image.onload = draw;`
+
+- 4、添加一些变量，来追踪精灵图在屏幕上的位置，以及当前需要显示的精灵图的序号。
+
+`var sprite = 0;`
+
+`var posX = 0;`
+
+ - 我们来解释一下“精灵图序列。图中包含六个精灵，它们组成了一趟完整的行走序列。每个精灵的尺寸为 102 × 148 像素。为了整齐的显示一个精灵，可以通过 drawImage() 来从序列中裁切出单独的精灵并隐藏其他部分，就像上文中操作 Firefox 图标的方法。切片的 X 坐标应为 102 的倍数，Y 坐标恒为 0。切片尺寸恒为 102 × 148 像素。
+- 5、在代码末尾添加一个空的 draw() 函数，用来添加一些代码：
+
+`function draw() {`
+
+`};`
+
+- 6、本节剩余部分都在这个 draw() 中展开。首先，添加以下代码，清除画布，准备绘制新的帧。注意由于我们刚才将原点设置为 width/2, height/2，这里需要将矩形左上顶点的坐标设置为 -(width/2), -(height/2)。
+
+`ctx.fillRect(-(width/2), -(height/2), width, height);`
+
+- 7、下一步，我们使用 drawImage()（9参数版本）来绘制图形，添加以下代码：
+
+`ctx.drawImage(image, (sprite*102), 0, 102, 148, 0+posX, -74, 102, 148);`
+
+  - image 指定需要嵌入的图片。
+  - 参数 2、3 指定切片左上顶点在原图的位置坐标，X 值为 sprite（精灵序列 0 - 5）乘 102，Y 值恒为 0。
+  - 参数 4、5 指定切片尺寸：102 × 148 像素。
+  - 参数 6、7 指定切片在画布绘制区域的坐上顶点坐标。X 坐标位置为 0 + posX，意味着我们可以通过修改 posX 的值来修改绘制的位置。
+  - 参数 8、9 指定图片在画布中的尺寸。这里需要图片保持原始尺寸，因此我们指定宽、高值为 102、148。
+- 8、现在，我们在每帧绘制完毕（部分完毕）后修改 sprite 的值。在 `draw()` 函数底部添加以下内容：
+
+`if (posX % 13 === 0) {`
+
+    `if (sprite === 5) {`
+
+      `sprite = 0;`
+
+    `} else {`
+
+      `sprite++;`
+
+    `}`
+
+  `}`
+
+  - 将整个功能块放置在 if (posX % 13 === 0) { ... } 内。用“模（%）运算符”（即 [求余运算符](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators#Remainder_())）来检测 posX 是否可以被 13 整除。如果整除，则通过增加 sprite 的值转至下一个精灵（到 5 号精灵时归零）。这实际上意味着每隔 13 帧才更新一次精灵，每秒大约更新 5 帧（requestAnimationFrame() 每秒最多调用 60 帧）。我们故意放慢了帧率，因为精灵图只有六个，且如果每秒显示 60 帧的话，这个角色就会快到起飞。
+  - 外部程序块中用一个 [if...else](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/if...else) 语句来检测 sprite 的值是否为 5（精灵序号在 0 - 5 间循环，因此 5 代表最后一个精灵）。 如果最后一个精灵已经显示，就把 sprite 重置为 0，否则加 1。
+
+- 9、下一步要算出每帧 posX 的值，在上文代码末尾添加以下内容：
+
+`if(posX > width/2) {`
+
+    `newStartPos = -((width/2) + 102);`
+
+    `posX = Math.ceil(newStartPos / 13) * 13;`
+
+    `console.log(posX);`
+
+  `} else {`
+
+    `posX += 2;`
+
+  `}`
+
+  - 用另一个 if ... else 来检测 posX 的值是否超出了 width/2，那意味着角色走到了屏幕右侧边缘。如果这样就计算出一个让角色出现在屏幕左侧边缘的 X 坐标，然后将 posX 设置为最接近这个数的 13 的倍数。这里必须限定 13 的倍数这个条件，这是因为 posX 不可能是 13 的倍数，若不限定的话上一段代码就不会运行了。
+  - 如果角色没有走到屏幕边缘，只需为 posX 加 2。这将让他在下次绘制时更靠右些。
+- 10、最后，通过在 `draw()` 函数末尾添加[ requestAnimationFrame()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame) 调用以实现动画的循环。
+ 
+`window.requestAnimationFrame(draw);`
+
+### 4、简单的绘图应用
