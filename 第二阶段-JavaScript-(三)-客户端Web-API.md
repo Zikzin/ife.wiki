@@ -938,4 +938,195 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 ## 二、开始使用 `<canvas>`
 ### 1、创建画布并确定尺寸
 
+`<canvas class="myCanvas">`
+
+  `<p>添加恰当的反馈信息。</p>`
+
+`</canvas>`
+
+- 我们为 `<canvas>` 元素添加了一个 class，使得在网页中选择多个画布时会容易些。不明确指定宽高的画布，默认尺寸为 300 × 150 像素。
+
+`var canvas = document.querySelector('.myCanvas');`
+
+`var width = canvas.width = window.innerWidth;`
+
+`var height = canvas.height = window.innerHeight;`
+
+- 如果现在保存文件，浏览器中什么也不会显示，这并没有问题，但是滚动条还是可见的，这就是问题了。原因是我们的“全窗尺寸画布”包含 `<body>` 元素的外边距（margin），使得文档比窗口略宽。 为使滚动条消失，需要删除 `<body>` 元素的 margin 并将 overflow 设置为 hidden。在文档的 `<head>` 中添加以下代码即可：
+
+`<style>`
+
+  `body {`
+
+    `margin: 0;`
+
+    `overflow: hidden;`
+
+  `}`
+
+`</style>`
+
+### 2、获取画布上下文（canvas context）并完成设置
+- 我们需要获得一个对绘画区域的特殊的引用（称为“上下文”）来在画布上绘图。可通过 [HTMLCanvasElement.getContext()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLCanvasElement/getContext) 方法获得基础的绘画功能，需要提供一个字符串参数来表示所需上下文的类型
+- 这里我们需要一个 2d 画布： `var ctx = canvas.getContext('2d');`
+- 注：可选上下文还包括 WebGL（webgl）、WebGL 2（webgl2）等等，但本文暂不涉及。
+- 好啦，现在已经万事具备！ctx变量包含一个[ CanvasRenderingContext2D](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D) 对象，画布上所有绘画操作都会涉及到这个对象。
+- 开始前我们先初尝一下 canvas API。在 JS 代码中添加以下两行，将画布背景涂成黑色：
+
+`ctx.fillStyle = 'rgb(0, 0, 0)';`
+
+`ctx.fillRect(0, 0, width, height);`
+
+- 这里我们使用画布的 [fillStyle](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/fillStyle) 属性（和CSS属性[ 色值](https://developer.mozilla.org/zh-CN/docs/Learn/CSS/Introduction_to_CSS/Values_and_units#Colors) 一致）设置填充色，然后使用 [fillRect](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/fillRect) 方法绘制一个覆盖整个区域的矩形（前两个参数是矩形左上顶点的坐标，后两个参数是矩形的长宽，现在你知道 width 和 height 的作用了吧）。
+
+## 三、2D 画布基础
+- 所有绘画操作都离不开 CanvasRenderingContext2D 对象（这里叫做 ctx）。许多操作都需要提供坐标来指示绘图的确切位置。画布左上角的坐标是(0, 0)，横坐标（x）轴向右延伸，纵坐标（y）轴向下延伸。
+- 绘图操作可基于原始矩形模型实现，也可通过追踪一个特定路径后填充颜色实现。
+### a、简单矩形
+- 1、画布模板：
+
+`<!DOCTYPE html>`
+
+`<html>`
+
+  `<head>`
+
+    `<meta charset="utf-8">`
+
+    `<title>Canvas</title>`
+
+    `<style>`
+
+      `body {`
+
+        `margin: 0;`
+
+        `overflow: hidden;`
+
+      `}`
+
+    `</style>`
+
+  `</head>`
+
+  `<body>`
+
+    `<canvas class="myCanvas">`
+
+      `<p>Add suitable fallback here.</p>`
+
+    `</canvas>`
+
+    `<script>`
+
+      `var canvas = document.querySelector('.myCanvas');`
+
+      `var width = canvas.width = window.innerWidth;`
+
+      `var height = canvas.height = window.innerHeight;`
+
+      `var ctx = canvas.getContext('2d');`
+
+      `ctx.fillStyle = 'rgb(0,0,0)';`
+
+      `ctx.fillRect(0,0,width,height);`
+
+    `</script>`
+
+  `</body>`
+
+`</html>`
+
+- 2、在 JS 代码末尾添加下面两行：
+
+`ctx.fillStyle = 'rgb(255, 0, 0)';`
+
+`ctx.fillRect(50, 50, 100, 150);`
+  
+ - 保存并刷新，画布上将出现一个红色的矩形。其左边和顶边与画布边缘距离均为 50 像素（由前两个参数指定），宽 100 像素、高 150 像素（由后两个参数指定）。
+
+- 3、然后再添加一个绿色矩形。在 JS 代码末尾添加下面两行：
+
+`ctx.fillStyle = 'rgb(0, 255, 0)';`
+
+`ctx.fillRect(75, 75, 100, 100);`
+
+ - 这里引出了一个新问题：绘制矩形、线等操作按出现的顺序依次进行。就像粉刷墙面时，两层重叠时新层总会覆盖旧层。这一点是无法改变的，因此在绘制图形时一定要**慎重考虑顺序问题**。
+
+
+- 4、还可以通过指定半透明的颜色来绘制半透明的图形，比如使用 `rgba()`。 a 指定了“α 通道”的值，也就是颜色的透明度。值越高透明度越高，底层的内容就越清晰。
+
+   `ctx.fillStyle = 'rgba(255, 0, 255, 0.75)';`
+
+   `ctx.fillRect(25, 100, 175, 50);`
+
+### b、描边（stroke）和线条宽度
+- 你可以使用 [strokeStyle](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/strokeStyle) 属性来设置描边颜色，使用  [strokeRect ](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/strokeRect)来绘制一个矩形的轮廓。
+- 1、在上文的 JS 代码的末尾添加以下代码：
+
+`ctx.strokeStyle = 'rgb(255, 255, 255)';`
+
+`ctx.strokeRect(25, 25, 175, 200);`
+
+- 2、默认的描边宽度是 1 像素，可以通过调整 lineWidth 属性（接受一个表示描边宽度像素值的数字）的值来修改。在上文两行后添加以下代码：
+
+`ctx.lineWidth = 5;`
+
+  - **注意**：`lineWidth` 应在`strokeRect`才会生效。
+
+### 3、绘制路径
+- 可以通过绘制路径来绘制比矩形更复杂的图形。路径中至少要包含钢笔运行精确路径的代码以确定图形的形状。画布提供了许多函数用来绘制直线、圆、贝塞尔曲线，等等。
+- 一些通用的方法和属性将贯穿以下全部内容：
+  - [beginPath()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/beginPath)：在钢笔当前所在位置开始绘制一条路径。在新的画布中，钢笔起始位置为 (0, 0)。
+  - [moveTo()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/moveTo)：将钢笔移动至另一个坐标点，不记录、不留痕迹，只将钢笔“跳”至新位置。
+  - [fill()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/fill)：通过为当前所绘制路径的区域填充颜色来绘制一个新的填充形状。
+  - [stroke()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/stroke)：通过为当前绘制路径的区域描边，来绘制一个只有边框的形状。
+  - 路径也可和矩形一样使用 lineWidth 和 fillStyle / strokeStyle 等功能。
+- 以下是一个典型的简单路径绘制选项：
+
+`ctx.fillStyle = 'rgb(255, 0, 0)';`
+
+`ctx.beginPath();`
+
+`ctx.moveTo(50, 50);`
+
+`// 绘制路径`
+
+`ctx.fill();`
+
+#### **画线**
+- 在画布上绘制一个等边三角形。
+  - 首先，在代码底部添加下面的辅助函数。它可以将角度换算为弧度，在为 JavaScript 提供角度值时非常实用，JS 基本上只接受弧度值，而人类更习惯用角度值。
+
+`function degToRad(degrees) {`
+
+  `return degrees * Math.PI / 180;`
+
+`};`
+
+  - 2、在画布模板添加下面的内容。此处为我们为三角形设置了颜色，准备绘制，然后将钢笔移动至 (50, 50)（没有绘制任何内容）。然后准备在新的坐标开始绘制三角形。
+
+`ctx.fillStyle = 'rgb(255, 0, 0)';`
+
+`ctx.beginPath();`
+
+`ctx.moveTo(50, 50);`
+
+
+  - 3、接下来在脚本中添加以下代码：
+
+`ctx.lineTo(150, 50);`
+
+`var triHeight = 50 * Math.tan(degToRad(60));`
+
+`ctx.lineTo(100, 50+triHeight);`
+
+`ctx.lineTo(50, 50);`
+
+`ctx.fill();`
+
+- 逐行解释：
+  - 首先绘制一条直线，终点坐标为 (150, 50)。此时路径沿 x 轴向右行走 100 像素。
+  - 用三角函数来计算等边三角形的高。我们要绘制的三角形是朝下的。
+
 
