@@ -1421,3 +1421,181 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 `window.requestAnimationFrame(draw);`
 
 ### 4、简单的绘图应用
+- 动画循环与用户输入（本例中为鼠标移动）结合起来
+- 来看看代码的精华部分：先，用 curX、curY 和 pressed 这三个变量来跟踪鼠标的 X、Y 坐标和点击状态。当鼠标移动时，触发一个函数作为 onmousemove 事件处理器，其应捕获当前的 X 和 Y 值。再用 onmousedown 和 onmouseup 事件处理器来修改鼠标键按下时 pressed 的值（按下为 true，释放为  false）。
+
+`var curX;`
+
+`var curY;`
+
+`var pressed = false;`
+
+`document.onmousemove = function(e) {`
+
+  `curX = (window.Event) ? e.pageX : e.clientX + (document.documentElement.scrollLeft ? document.documentElement.scrollLeft : document.body.scrollLeft);`
+
+  `curY = (window.Event) ? e.pageY : e.clientY + (document.documentElement.scrollTop ? document.documentElement.scrollTop : document.body.scrollTop);`
+
+`}`
+
+`canvas.onmousedown = function() {`
+
+  `pressed = true;`
+
+`};`
+
+`canvas.onmouseup = function() {`
+
+  `pressed = false;`
+
+`}`
+
+- 在按下“Clear canvas”（清除画布）按钮时，我们运行一个简单的函数来清除整个画布的内容至纯黑色，和刚才的方法一致：
+
+`clearBtn.onclick = function() {`
+
+  `ctx.fillStyle = 'rgb(0, 0, 0)';`
+
+  `ctx.fillRect(0, 0, width, height);`
+
+`}`
+
+- 这次的绘图循环非常简单，如果 pressed 为 true，则绘制一个圆，该圆以颜色选择器中设定的颜色为背景，以滑动选择器设定的数值为半径。
+
+`function draw() {`
+
+  `if(pressed) {`
+
+    `ctx.fillStyle = colorPicker.value;`
+
+    `ctx.beginPath();`
+
+    `ctx.arc(curX, curY-85, sizePicker.value, degToRad(0), degToRad(360), false);`
+
+    `ctx.fill();`
+
+  `}`
+
+  `requestAnimationFrame(draw);`
+
+`}`
+
+
+`draw();`
+
+- 注：range 和 color 两个 `<input>` 的类型有良好的跨浏览器支持，但 Safari 暂不支持 color，IE 10 以下版本两者均不支持。如果你的浏览器不支持这些输入类型，它们将降格为简单文字输入区域，可以直接输入合法的数字来表示半径和颜色的值。
+
+
+## 五、WebGL
+- 2D 内容告一段落，现在简单了解一下 3D 画布。3D 画布内容可通过的 WebGL API 实现，尽管它和 2D canvas API 都可在 [<canvas>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/canvas) 元素上进行渲染，但两者是彼此独立的。
+- WebGL 基于 [OpenGL](https://developer.mozilla.org/en-US/docs/Glossary/OpenGL) 图形编程语言实现，可直接与 [GPU](https://developer.mozilla.org/en-US/docs/Glossary/GPU) 通信，基于此，编写纯 WebGL 代码与常规的 JavaScript 不尽相同，更像 C++ 那样的底层语言，更加复杂，但无比强大。
+### 1、使用库
+- 由于 3D 绘图的复杂性，大多数人写代码时会使用第三方 JavaScript 库（比如 [Three.js](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js)、[PlayCanvas](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_PlayCanvas) 或 [Babylon.js](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Babylon.js)）。大多数库的原理都基本类似，提供创建基本的、自定义性状的功能、视图定位摄影和光效、表面纹理覆盖，等等。库负责 与 WebGL 通信，你只需完成更高阶工作。
+- 接触任何一个库都意味着要学一套全新的API（这里是第三方的版本），但与纯 WebGL 编程都大同小异。
+
+### 2、创建魔方
+- 看一个简单的示例，用一套 WebGL 库（这里我们选择 Three.js，最流行的 3D 绘图库之一）来创建我们在本文开头看到的旋转魔方。
+- 1、首先，下载 [index.html](https://github.com/mdn/learning-area/blob/master/javascript/apis/drawing-graphics/threejs-cube/index.html)、[metal003.png](https://github.com/mdn/learning-area/blob/master/javascript/apis/drawing-graphics/threejs-cube/metal003.png) 并保存在同一个文件夹。图片将用于魔方的表面纹理。
+- 2、在 main.js 中添加新的代码
+
+`var scene = new THREE.Scene();`
+
+  - Scene() 构造器创建一个新的场景，表示即将显示的整个 3D 世界。
+- 3、下一步，我们需要一部摄影机来看到整个场景。在 3D 绘图语境中，摄影机表示观察者在世界里的位置，可通过下面代码创建一部摄影机：
+
+`var camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);`
+
+`camera.position.z = 5;`
+
+- PerspectiveCamera() 构造器有四个参数：
+ - 观察区域：镜头视角大小，用角度表示。
+ - 屏幕宽高比：一般情况下，宽高比等于屏幕的宽比上屏幕的高。使用其他的值会使场景扭曲（也许正是你需要的，但一般都不是）。
+ - 近裁切面：停止渲染前对象离摄影机的最近距离。设想一下，举起一个手指，逐渐移近双眼，某个点后就在也看不到这根手指了。
+ - 裁切面：停止渲染前离摄像机最远的对象的距离。
+- 将摄像机的位置设定为距 Z 轴 5 个距离单位的位置。与 CSS 类似，在屏幕之外你（观察者）的位置。
+
+- 4、第三个重要参数是渲染器。我们用它来渲染给定的场景，可通过给定位值得摄影机观察。现在我们使用 WebGLRenderer() 构造器创建一个渲染器供稍后使用。添加以下代码：
+
+`var renderer = new THREE.WebGLRenderer();`
+
+`renderer.setSize(window.innerWidth, window.innerHeight);`
+
+`document.body.appendChild(renderer.domElement);`
+
+ - 第一行创建一个新的渲染器，第二行设定渲染器在当前摄影机视角下的尺寸，第三行将渲染好的 <canvas> 对象加入HTML的 <body> 中。现在渲染器绘制的内容将在窗口中显示出来。
+
+- 5、下一步，在画布中创建魔方。把以下代码添加到 JS 文件中：
+
+`var cube;`
+
+`var loader = new THREE.TextureLoader();`
+
+`loader.load( 'metal003.png', function (texture) {`
+
+  `texture.wrapS = THREE.RepeatWrapping;`
+
+  `texture.wrapT = THREE.RepeatWrapping;`
+
+  `texture.repeat.set(2, 2);`
+
+  `var geometry = new THREE.BoxGeometry(2.4, 2.4, 2.4);`
+
+  `var material = new THREE.MeshLambertMaterial( { map: texture, shading: THREE.FlatShading } );`
+
+  `cube = new THREE.Mesh(geometry, material);`
+
+  `scene.add(cube);`
+
+  `draw();`
+
+`});`
+ 
+ - 首先，创建一个全局变量 cube，这样就可以在代码任意位置访问我们的魔方。
+ - 然后，创建一个 TextureLoader 对象，并调用 `load()`。 这里 `load()` 包含两个参数（其它情况可以有更多参数）：需要调用的纹理图（PNG 文件）和纹理加载成功后调用的函数。
+ - 函数内部，我们用 texture 对象的属性指明我们要在魔方的每个面渲染 2 × 2 的图片，然后创建一个 BoxGeometry 对象和一个 MeshLambertMaterial 对象，将两者作为 Mesh 的参数来创建我们的魔方。 Mesh 一般就需要两个参数：一个几何（形状）和一个素材（形状表面外观）。
+ - 最后，将魔方添加进场景中，调用我们的 draw() 函数开始动画。
+
+- 6、定义 `draw()` 函数前，我们需要先为场景打光，以照亮场景中的物体。请添加以下代码：
+
+`var light = new THREE.AmbientLight('rgb(255, 255, 255)'); // soft white light`
+
+`scene.add(light);`
+
+`var spotLight = new THREE.SpotLight('rgb(255, 255, 255)');`
+
+`spotLight.position.set( 100, 1000, 1000 );`
+
+`spotLight.castShadow = true;`
+
+`scene.add(spotLight);`
+
+  - AmbientLight 对象是可以轻度照亮整个场景的柔光，就像户外的阳光。而 SpotLight 对象是直射的硬光，就像闪光灯和手电筒（或者它的英文字面意思——聚光灯）。
+
+- 7、最后，在代码末尾添加我们的 `draw()` 函数：
+
+`function draw() {`
+
+  `cube.rotation.x += 0.01;`
+
+  `cube.rotation.y += 0.01;`
+
+  `renderer.render(scene, camera);`
+
+
+  `requestAnimationFrame(draw);`
+
+`}`
+
+  - 这段代码很直观，每一帧我们都沿 X 轴 和 Y 轴将魔方轻微转动，然后按摄像机视角渲染场景，最后调用 requestAnimationFrame() 来准备下一帧。
+ - 你可以 到 [Github 下载最终代码](https://github.com/mdn/learning-area/tree/master/javascript/apis/drawing-graphics/threejs-cube)。
+
+## 五、另阅
+- 这里只涉及到画布最为基本的内容，以下内容帮你探索更多：
+  - Canvas 教程[Canvas 教程](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API/Tutorial)：一个详尽的教程系列，更细致深入地讲解了 2D 画布所需的知识。必读。
+  - [WebGL 教程](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API/Tutorial)：纯 WebGL 编程教程系列。
+  - [用 Three.js 创建一个简单的示例](https://developer.mozilla.org/zh-CN/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js)：Three.js 基础教程。我们还提供 [PlayCanvas](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_PlayCanvas) 和 [Babylon.js](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Babylon.js) 的基础教程。
+  - [游戏开发](https://developer.mozilla.org/zh-CN/docs/Games)：MDN web 游戏开发目录页。提供与 2D、3D画布相关的实用教程和技术，可参考“技术”和“教程”菜单项。
+
+## 六、示例
+- [Violent theramin](https://github.com/mdn/violent-theremin)：用 Web 音频 API 创建声音，用画布显示漂亮的视觉效果以配合音乐。
+- [Voice change-o-matic](https://github.com/mdn/voice-change-o-matic)：用画布为 Web 音频 API 产生的音效提供实时的视觉效果。
