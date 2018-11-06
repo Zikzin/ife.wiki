@@ -1603,7 +1603,24 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 ## 六、视频和音频 API
 - 学习如何通过浏览器API来控制视频和音频的播放。
 ### 1、HTML5视频和音频
+- [<video>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/video)和[<audio>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/audio)元素允许我们把视频和音频嵌入到网页当中。就像我们在[音频和视频内容](https://developer.mozilla.org/zh-CN/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content)文中展示的一样，一个典型的实现如下所示：
 
+`<video controls>`
+
+  `<source src="rabbit320.mp4" type="video/mp4">`
+
+  `<source src="rabbit320.webm" type="video/webm">`
+
+  `<p>Your browser doesn't support HTML5 video. Here is a <a href="rabbit320.mp4">link to the video</a> instead.</p>`
+
+`</video>`
+ 
+   - [controls](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/video#attr-controls)属性，它会启用默认的播放设置。如果没有指定该属性，则播放器中不会显示相关控件：
+- 使用原生浏览器控件的一个很大的问题在于，它们在各个浏览器中都不相同 — 对于跨浏览器的支持并不是很好！另一个问题是，在大多数浏览器中原生控件难以通过键盘来操作。
+- 你可以通过隐藏本地控件（通过删除controls属性），然后使用HTML，CSS和JavaScript编写自己的代码来解决这两个问题。 在下一节中，我们将看到如何通过一些可用的工具来实现。
+
+### 2、HTMLMediaElement API
+- 作为HTML5规范的一部分，[HTMLMediaElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement) API提供允许你以编程方式来控制视频和音频播放的功能—例如 [HTMLMediaElement.play()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement/play),[ HTMLMediaElement.pause()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement/pause),等。该接口对<audio>和<video>两个元素都是可用的，因为在这两个元素中要实现的功能几乎是相同的。让我们通过一个例子来一步步演示一些功能。
 
 
 
