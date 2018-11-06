@@ -198,7 +198,7 @@
 -另外，一旦调用WebAPI请求，用户就可以在您的代码中启用一些WebAPI请求权限。
 - 这些许可提示会被提供给用户以确保安全 - 如果这些提示不在适当位置，那么网站可能会在您不知情的情况下开始秘密跟踪您的位置，或者通过大量恼人的通知向您发送垃圾邮件。
 
-## 操作文档
+## 二、操作文档
 ### 1、web浏览器的重要部分
 - window是载入浏览器的标签，在JavaScript中用[Window](https://developer.mozilla.org/zh-CN/docs/Web/API/Window)对象来表示，使用这个对象的可用方法，你可以返回窗口的大小（参见[Window.innerWidth](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerWidth)和[Window.innerHeight](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/innerHeight)），操作载入窗口的文档，存储客户端上文档的特殊数据（例如使用本地数据库或其他存储设备），为当前窗口绑定[event handler](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#A_series_of_fortunate_events)，等等。
 
@@ -545,8 +545,8 @@
   - [HTMLElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement), [HTMLInputElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLInputElement), [HTMLImageElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLImageElement), etc.
 - (MDN上有完整的Web API 列表，参见[Web API index](https://developer.mozilla.org/en-US/docs/Web/API) !)
 
-# 从服务器获取数据
-## 1、这里有什么问题?
+## 三、从服务器获取数据
+### 1、这里有什么问题?
 - 想更新网页的任何部分，例如显示一套新的产品或者加载一个新的页面，你需要再一次加载整个页面。这是非常浪费的并且导致了差的用户体验尤其是现在的页面越来越大且越来越复杂。
 ###（1）Ajax开始
 - 这导致了创建允许网页请求小块数据（例如 [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), XML, [JSON](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON), 或纯文本) 和 仅在需要时显示它们的技术，从而帮助解决上述问题。
@@ -886,7 +886,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 - 话说回来，咱倒真应该两者都学学——因为使用IE浏览器的人们在变少，Fetch会变得越来越流行（事实上IE已经没人管了，因为微软Edge浏览器的受宠），但在所有浏览器彻底支持Fetch之前，你可能还得和XHR纠缠一阵子。
 
-# 第三方API
+## 四、第三方API
 - 学习了解第三方API的运作方式
 - 如何运用它们来提高网站性能
 ## 一、什么是第三方API?
@@ -927,7 +927,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 - URL末尾提供的URL参数是一个开发人员密钥——应用程序的开发人员必须应用它来获取一个密钥，然后以一种特定的方式将其包含在代码中，以允许访问API的功能。对于谷歌映射(以及其他谷歌api)，您可以在谷歌云平台上申请一个密钥。
 
-# 绘图
+## 五、绘图
 - 浏览器包含一些非常强大的图形编程工具，如：[SVG](https://developer.mozilla.org/zh-CN/docs/Web/SVG)、[Canvas](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API)、[WebGL](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API)
 - 学习 JavaScript 在 <canvas> 元素中绘图的基础知识。
 ## 一、网络图形
@@ -1222,8 +1222,8 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
  - 参数 6、7 表示裁切部分左上顶点在画布中的位置坐标，参考原点为画布左上顶点。
  - 参数 8、9 表示裁切部分在画布中绘制的长、宽。本例中绘制时与裁切时面积相同，你也可以定制绘制的尺寸。
 
-## 四、循环和动画
-### 1、 创建一个循环
+### 四、循环和动画
+#### 1、 创建一个循环
 - 不学习动画你就无法体会画布的强大。画布是提供可编程图形的。
 - 在画布中使用循环是件有趣的事，你可以在 for 循环中运行画布命令，和其他 JS 代码一样。
 
@@ -1290,7 +1290,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
   - 调用 `fill()` 为三角形填充颜色。
   - 更新次序变量，准备绘制下一个三角形。length 的值减一，使三角形每次迭代都变小一些；小幅增加 moveOffset 的值，使得下一个三角形略微错位；用一个新函数 [rotate()](https://developer.mozilla.org/zh-CN/docs/Web/API/CanvasRenderingContext2D/rotate) 来旋转整块画布，在绘制下个三角形前画布旋转 5°。
 
-### 2、动画
+#### 2、动画
 - 在重度画布应用（比如游戏或实时可视化）中恒定循环是至关重要的支持组件。如果期望画布显示的内容像一部电影，屏幕最好能够以 60 帧每秒的刷新率实时更新，这样人眼看到的动作才更真实、更平滑。
 - 一些 JavaScript 函数可以让函数在一秒内重复运行多次，这里最适合的就是 [window.requestAnimationFrame()](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/requestAnimationFrame)。它只取一个参数，即每帧要运行的函数名。
 - 下一次浏览器准备好更新屏幕时，将会调用你的函数。如果你的函数向动画中绘制了更新内容，则在函数结束前再次调用 requestAnimationFrame()，动画循环得以保留。
@@ -1339,7 +1339,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
   - 5、调用 requestAnimationFrame() 准备下一帧动画。
 - 注：save() 和 restore() 这里暂不展开，可以访问 [变形](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Transformations) 教程（及后续内容）来获取详细信息。
 
-### 3、一个简单的人物动画
+#### 3、一个简单的人物动画
 - 1、画布模板，下载 [walk-right.png](https://github.com/mdn/learning-area/blob/master/javascript/apis/drawing-graphics/loops_animation/walk-right.png) 并放在同一文件夹。
 - 2、在 JS 代码末尾添加下面一行，再次将画布的原点设置为中心点。
 
@@ -1420,7 +1420,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
  
 `window.requestAnimationFrame(draw);`
 
-### 4、简单的绘图应用
+#### 4、简单的绘图应用
 - 动画循环与用户输入（本例中为鼠标移动）结合起来
 - 来看看代码的精华部分：先，用 curX、curY 和 pressed 这三个变量来跟踪鼠标的 X、Y 坐标和点击状态。当鼠标移动时，触发一个函数作为 onmousemove 事件处理器，其应捕获当前的 X 和 Y 值。再用 onmousedown 和 onmouseup 事件处理器来修改鼠标键按下时 pressed 的值（按下为 true，释放为  false）。
 
@@ -1486,7 +1486,7 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 - 注：range 和 color 两个 `<input>` 的类型有良好的跨浏览器支持，但 Safari 暂不支持 color，IE 10 以下版本两者均不支持。如果你的浏览器不支持这些输入类型，它们将降格为简单文字输入区域，可以直接输入合法的数字来表示半径和颜色的值。
 
 
-## 五、WebGL
+### 五、WebGL
 - 2D 内容告一段落，现在简单了解一下 3D 画布。3D 画布内容可通过的 WebGL API 实现，尽管它和 2D canvas API 都可在 [<canvas>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/canvas) 元素上进行渲染，但两者是彼此独立的。
 - WebGL 基于 [OpenGL](https://developer.mozilla.org/en-US/docs/Glossary/OpenGL) 图形编程语言实现，可直接与 [GPU](https://developer.mozilla.org/en-US/docs/Glossary/GPU) 通信，基于此，编写纯 WebGL 代码与常规的 JavaScript 不尽相同，更像 C++ 那样的底层语言，更加复杂，但无比强大。
 ### 1、使用库
@@ -1589,13 +1589,22 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
   - 这段代码很直观，每一帧我们都沿 X 轴 和 Y 轴将魔方轻微转动，然后按摄像机视角渲染场景，最后调用 requestAnimationFrame() 来准备下一帧。
  - 你可以 到 [Github 下载最终代码](https://github.com/mdn/learning-area/tree/master/javascript/apis/drawing-graphics/threejs-cube)。
 
-## 五、另阅
+### 五、另阅
 - 这里只涉及到画布最为基本的内容，以下内容帮你探索更多：
   - Canvas 教程[Canvas 教程](https://developer.mozilla.org/zh-CN/docs/Web/API/Canvas_API/Tutorial)：一个详尽的教程系列，更细致深入地讲解了 2D 画布所需的知识。必读。
   - [WebGL 教程](https://developer.mozilla.org/zh-CN/docs/Web/API/WebGL_API/Tutorial)：纯 WebGL 编程教程系列。
   - [用 Three.js 创建一个简单的示例](https://developer.mozilla.org/zh-CN/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Three.js)：Three.js 基础教程。我们还提供 [PlayCanvas](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_PlayCanvas) 和 [Babylon.js](https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/Building_up_a_basic_demo_with_Babylon.js) 的基础教程。
   - [游戏开发](https://developer.mozilla.org/zh-CN/docs/Games)：MDN web 游戏开发目录页。提供与 2D、3D画布相关的实用教程和技术，可参考“技术”和“教程”菜单项。
 
-## 六、示例
+### 六、示例
 - [Violent theramin](https://github.com/mdn/violent-theremin)：用 Web 音频 API 创建声音，用画布显示漂亮的视觉效果以配合音乐。
 - [Voice change-o-matic](https://github.com/mdn/voice-change-o-matic)：用画布为 Web 音频 API 产生的音效提供实时的视觉效果。
+
+## 六、视频和音频 API
+- 学习如何通过浏览器API来控制视频和音频的播放。
+### 1、HTML5视频和音频
+
+
+
+
+## 七、客户端存储
