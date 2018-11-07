@@ -1621,6 +1621,417 @@ src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js">
 
 ### 2、HTMLMediaElement API
 - 作为HTML5规范的一部分，[HTMLMediaElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement) API提供允许你以编程方式来控制视频和音频播放的功能—例如 [HTMLMediaElement.play()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement/play),[ HTMLMediaElement.pause()](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement/pause),等。该接口对<audio>和<video>两个元素都是可用的，因为在这两个元素中要实现的功能几乎是相同的。让我们通过一个例子来一步步演示一些功能。
+#### html
+- 打开HTML.index文件。你将看到一些功能；HTML由视频播放器和它的控件所控制：
+
+`<div class="player">`
+
+  `<video controls>`
+
+    `<source src="video/sintel-short.mp4" type="video/mp4">`
+
+    `<source src="video/sintel-short.mp4" type="video/webm">`
+
+    `<!-- fallback content here -->`
+
+  `</video>`
+
+  `<div class="controls">`
+
+    `<button class="play" data-icon="P" aria-label="play pause toggle"></button>`
+
+    `<button class="stop" data-icon="S" aria-label="stop"></button>`
+
+    `<div class="timer">`
+
+      `<div></div>`
+
+      `<span aria-label="timer">00:00</span>`
+
+    `</div>`
+
+    `<button class="rwd" data-icon="B" aria-label="rewind"></button>`
+
+    `<button class="fwd" data-icon="F" aria-label="fast forward"></button>`
+
+  `</div>`
+
+`</div>`
+
+ - 播放器被嵌入在<div>元素之中，所以如果有需要的话，可以把它作为一个单元整体来设置其样式。
+ - `<video>`元素层包含两个`<source>`元素，这样可以根据浏览器来加载其所支持的视频格式。
+ - 四个 `<button>` — play/pause, stop, rewind, and fast forward.
+ - 每个`<button>` 都有一个class, 一个`data-icon` 属性来决定在每个按钮上显示什么和一个`aria-label` 属性为每一个按钮提供容易理解的描述, 即使我们没有在tags内提供可读的标签。当用户关注这些元素时含有`aria-label` 属性的内容也会被读出来。
+ - 有一个设定的计时器/进度条 `<div>`用来记录已经播放的时长。为了展示效果, 提供了两个记录的装置 — 一个 `<span>` 包含了分钟和秒，和一个额外的`<div>` 用来创建一个垂直的随着时间增加而增长的进度条。完成版本看上去是这样的,[ 点击查看完成版本](https://mdn.github.io/learning-area/javascript/apis/video-audio/finished/).
+
+#### css
+- `.controls` 的样式
+
+`.controls {`
+
+  `visibility: hidden;`
+
+  `opacity: 0.5;`
+
+  `width: 400px;`
+
+  `border-radius: 10px;`
+
+  `position: absolute;`
+
+  `bottom: 20px;`
+
+  `left: 50%;`
+
+  `margin-left: -200px;`
+
+  `background-color: black;`
+
+  `box-shadow: 3px 3px 5px black;`
+
+  `transition: 1s all;`
+
+  `display: flex;`
+
+`}`
+
+
+`.player:hover .controls, player:focus .controls {`
+
+  `opacity: 1;`
+
+`}`
+
+  - 我们从设置为hidden的自定义控件visibility开始。稍后在我们的JavaScript中， 我们将控件设置为 visible, 并且从`<video>` 元素中移除controls 属性。这是因为, 如果JavaScript由于某种原因没有加载, 用户依然可以使用原生的控件播放视频。
+  - 默认情况下，我们将控件的opacity设置为0.5 opacity，这样当您尝试观看视频时，它们就不会分散注意力。 只有当您将鼠标悬停/聚焦在播放器上时，控件才会完全不透明。
+  - 我们使用Flexbox(display: flex)布置控制栏内的按钮，以简化操作。
+
+- **按钮图标**
+
+`@font-face {`
+
+   `font-family: 'HeydingsControlsRegular';`
+
+   `src: url('fonts/heydings_controls-webfont.eot');`
+
+   `src: url('fonts/heydings_controls-webfont.eot?#iefix') format('embedded-opentype'),`
+
+        `url('fonts/heydings_controls-webfont.woff') format('woff'),`
+
+        `url('fonts/heydings_controls-webfont.ttf') format('truetype');`
+
+   `font-weight: normal;`
+
+   `font-style: normal;`
+
+`}`
+
+`button:before {`
+
+  `font-family: HeydingsControlsRegular;`
+
+  `font-size: 20px;`
+
+  `position: relative;`
+
+  `**content: attr(data-icon);**`
+
+  `color: #aaa;`
+
+  `text-shadow: 1px 1px 0px black;`
+
+`}`
+
+ - 用 `::before` 选择器在每个 `<button>` 元素之前显示内容
+ - 使用 content 属性将各情况下要显示的内容设置为 `data-icon` 属性的内容。例如在播放按钮的情况下，`data-icon` 包含大写的“P”。
+ - 使用 `font-family` 将自定义Web字体应用于我们的按钮上。在该字体中“P”对应的是“播放”图标，因此播放按钮上显示“播放”图标。
+  - 图标字体:** 减少HTTP请求**，因为您不需要将这些图标作为图像文件下载。同时具有**出色的可扩展性**，以及您可以使用文本属性来设置它们的样式 —— 例如 color 和 text-shadow。
+
+- **进度条的 CSS**
+
+`.timer {`
+
+  `line-height: 38px;`
+
+  `font-size: 10px;`
+
+  `font-family: monospace;`
+
+  `text-shadow: 1px 1px 0px black;`
+
+  `color: white;`
+
+  `flex: 5;`
+
+  `position: relative;`
+
+`}`
+
+`.timer div {`
+
+  `position: absolute;`
+
+  `background-color: rgba(255,255,255,0.2);`
+
+  `left: 0;`
+
+  `top: 0;`
+
+  `width: 0;`
+
+  `height: 38px;`
+
+  `z-index: 2;`
+
+`}`
+
+`.timer span {`
+
+  `position: absolute;`
+
+  `z-index: 3;`
+
+  `left: 19px;`
+
+`}`
+
+ - 我们将外部 .timer  `<div>` 设为flex：5，这样它占据了控件栏的大部分宽度。 我们还设置 position: relative，这样我们就可以根据它的边界方便地定位元素，而不是`<body>` 元素的边界。
+ - 内部 `<div>`  position：absolute 绝对定位于外部 `<div>` 的顶部。 它的初始宽度为0，因此根本无法看到它。随着视频的播放，JavaScript将动态的增加其宽度。
+ - `<span>` 也绝对位于计时器/进度条 timer 栏的左侧附近。
+ - 我们还对内部 `<div>` 和 `<span>` 定义适当数值的 z-index ，以便进度条显示在最上层，内部 `<div>` 显示在下层。 这样，我们确保我们可以看到所有信息 —— 一个box不会遮挡另一个。
+
+#### js
+- 1、在与 index.html 文件相同的目录下创建新的JavaScript文件。命名为 custom-player.js。
+- 2、在此文件的顶部，插入以下代码:
+
+`var media = document.querySelector('video');`
+
+`var controls = document.querySelector('.controls');`
+
+`var play = document.querySelector('.play');`
+
+`var stop = document.querySelector('.stop');`
+
+`var rwd = document.querySelector('.rwd');`
+
+`var fwd = document.querySelector('.fwd');`
+
+`var timerWrapper = document.querySelector('.timer');`
+
+`var timer = document.querySelector('.timer span');`
+
+`var timerBar = document.querySelector('.timer div');`
+
+- 3、接下来，在代码的底部插入以下内容：
+
+`media.removeAttribute('controls');`
+
+`controls.style.visibility = 'visible';`
+
+  - 这两行从视频中删除默认浏览器控件，并使自定义控件可见。
+
+#### **播放和暂停视频**
+- 1、播放视频：当按钮被点击就触发 playPauseMedia 函数
+
+`play.addEventListener('click', playPauseMedia);`
+
+`function playPauseMedia() {`
+
+  `if(media.paused) {`
+
+    `play.setAttribute('data-icon','u');`
+
+    `media.play();`
+
+  `} else {`
+
+    `play.setAttribute('data-icon','P');`
+
+    `media.pause();`
+
+  `}`
+
+`}`
+
+- 2、停止视频
+
+`stop.addEventListener('click', stopMedia);`
+
+`media.addEventListener('ended', stopMedia);`
+
+`function stopMedia() {`
+
+  `media.pause();`
+
+  `media.currentTime = 0;`
+
+  `play.setAttribute('data-icon','P');`
+
+`}`
+
+ - 在HTMLMediaElement API里是没有stop()的，只有pause()
+
+- 3、前进和后退
+
+`rwd.addEventListener('click', mediaBackward);`
+
+`fwd.addEventListener('click', mediaForward);`
+
+`var intervalFwd;`
+
+`var intervalRwd;`
+
+`function mediaBackward() {`
+
+  `clearInterval(intervalFwd);`
+
+  `fwd.classList.remove('active');`
+
+  `if(rwd.classList.contains('active')) {`
+
+    `rwd.classList.remove('active');`
+
+    `clearInterval(intervalRwd);`
+
+    `media.play();`
+
+  `} else {`
+
+    `rwd.classList.add('active');`
+
+    `media.pause();`
+
+    `intervalRwd = setInterval(windBackward, 200);`
+
+  `}`
+
+`}`
+
+`function mediaForward() {`
+
+  `clearInterval(intervalRwd);`
+
+  `rwd.classList.remove('active');`
+
+  `if(fwd.classList.contains('active')) {`
+
+    `fwd.classList.remove('active');`
+
+    `clearInterval(intervalFwd);`
+
+    `media.play();`
+
+  `} else {`
+
+    `fwd.classList.add('active');`
+
+    `media.pause();`
+
+    `intervalFwd = setInterval(windForward, 200);`
+
+  `}`
+
+`}`
+
+function windBackward() {
+  if(media.currentTime <= 3) {
+    rwd.classList.remove('active');
+    clearInterval(intervalRwd);
+    stopMedia();
+  } else {
+    media.currentTime -= 3;
+  }
+}
+
+`function windForward() {`
+
+  `if(media.currentTime >= media.duration - 3) {`
+
+    `fwd.classList.remove('active');`
+
+    `clearInterval(intervalFwd);`
+
+    `stopMedia();`
+
+  `} else {`
+
+    `media.currentTime += 3;`
+
+  `}`
+
+`}`
+
+#### **更新过去的时间**
+
+`media.addEventListener('timeupdate', setTime);`
+
+`function setTime() {`
+
+  `var minutes = Math.floor(media.currentTime / 60);`
+
+  `var seconds = Math.floor(media.currentTime - minutes * 60);`
+
+  `var minuteValue;`
+
+  `var secondValue;`
+
+  `if (minutes < 10) {`
+
+    `minuteValue = '0' + minutes;`
+
+  `} else {`
+
+    `minuteValue = minutes;`
+
+  `}`
+
+  `if (seconds < 10) {`
+
+    `secondValue = '0' + seconds;`
+
+  `} else {`
+
+    `secondValue = seconds;`
+
+  `}`
+
+  `var mediaTime = minuteValue + ':' + secondValue;`
+
+  `timer.textContent = mediaTime;`
+
+  `var barLength = timerWrapper.clientWidth * (media.currentTime/media.duration);`
+
+  `timerBar.style.width = barLength + 'px';`
+
+`}`
+
+#### 调整播放跟停止
+- 加入stopMedia()、playPauseMedia()
+
+`rwd.classList.remove('active');`
+
+`fwd.classList.remove('active');`
+
+`clearInterval(intervalRwd);`
+
+`clearInterval(intervalFwd);`
+
+#### **总结**：
+
+`document.onclick = function(e) {`
+
+  `console.log(e.x) + ',' + console.log(e.y)`
+
+`}`
+
+### 另见：
+- [HTMLMediaElement](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLMediaElement)
+- [Video and audio content](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Video_and_audio_content) 
+- [Audio and video delivery](https://developer.mozilla.org/en-US/docs/Web/Apps/Fundamentals/Audio_and_video_delivery) — detailed guide to delivering media inside the browser, with many tips, tricks, and links to further more advanced tutorials.
+- [Audio and video manipulation](https://developer.mozilla.org/en-US/docs/Web/Apps/Fundamentals/Audio_and_video_manipulation) — detailed guide to manipulating audio and video, e.g. with [Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API), Web [Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API), and more.
+- [<video>](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/video) and [audio](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Element/audio) reference pages.
+- [Media formats supported by the HTML audio and video elements.](https://developer.mozilla.org/en-US/docs/Web/HTML/Supported_media_formats)
+
 
 
 
