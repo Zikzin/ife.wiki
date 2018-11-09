@@ -2033,6 +2033,34 @@ function windBackward() {
 - [Media formats supported by the HTML audio and video elements.](https://developer.mozilla.org/en-US/docs/Web/HTML/Supported_media_formats)
 
 
-
-
 ## 七、客户端存储
+- 如何使用客户端存储 API 来存储应用数据
+- 由JavaScript APIs组成，允许你在客户端存储数据（比如在用户的机器上），而且可以在需要的时候重新取得需要的数据。好处：
+  - 个性化网站偏好（比如显示一个用户选择的窗口小部件，颜色主题，或者字体）。
+  - 保存之前的站点行为 (比如从先前的session中获取购物车中的内容， 记住用户是否之前已经登陆过)。
+  - 本地化保存数据和静态资源可以使一个站点更快（至少让资源变少）的下载， 甚至可以在网络失去链接的时候变得暂时可用。
+  - 保存web已经生产的文档可以在离线状态下访问。
+- 经常客户端和服务端存储是结合在一起使用的。例如，你可以从数据库中下载一个由网络游戏或音乐播放器应用程序使用的音乐文件，将它们存储在客户端数据库中，并按需要播放它们。用户只需下载音乐文件一次——在随后的访问中，它们将从数据库中检索。
+- 客户端存储 API 可以存储的数据量是有限的（可能是每个API单独的和累积的总量）;具体的数量限制取决于浏览器，也可能基于用户设置。参考[浏览器存储限制和清理标准](https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API/Browser_storage_limits_and_eviction_criteria)
+
+### 1、传统方法：cookies
+- 早期的网络时代开始，网站就使用 [cookies ](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies)来存储信息，以在网站上提供个性化的用户体验。它们是网络上最早最常用的客户端存储形式。
+- 因为在那个年代，有许多问题——无论是从技术上的还是用户体验的角度——都是困扰着 cookies 的问题。这些问题非常重要，以至于当第一次访问一个网站时，欧洲居民会收到消息，告诉他们是否会使用 cookies 来存储关于他们的数据，而这是由一项被称为[欧盟 Cookie 条例](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies#%E6%AC%A7%E7%9B%9FCookie%E6%8C%87%E4%BB%A4)的欧盟法律导致的。
+- 由于这些原因，我们不会在本文中教你如何使用cookie。毕竟它过时、存在各种[安全问题](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Cookies#%E5%AE%89%E5%85%A8)，而且无法存储复杂数据，而且有更好的、更现代的方法可以在用户的计算机上存储种类更广泛的数据。
+- cookie的唯一优势是它们得到了非常旧的浏览器的支持，所以如果您的项目需要支持已经过时的浏览器（比如 Internet Explorer 8 或更早的浏览器），cookie可能仍然有用，但是对于大多数项目来说，您不需要再使用它们了。
+- 为什么仍然有新创建的站点使用 cookies？这主要是因为开发人员的习惯，使用了仍然使用cookies的旧库，以及存在许多web站点，提供了过时的参考和培训材料来学习如何存储数据。
+
+### 2、新流派：Web Storage 和 IndexedDB
+- 现代浏览器有比使用 cookies 更简单、更有效的存储客户端数据的 API。
+  - [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API) 提供了一种非常简单的语法，用于存储和检索较小的、由名称和相应值组成的数据项。当您只需要存储一些简单的数据时，比如用户的名字，用户是否登录，屏幕背景使用了什么颜色等等，这是非常有用的。
+  - [IndexedDB_API](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) 为浏览器提供了一个完整的数据库系统来存储复杂的数据。这可以用于存储从完整的用户记录到甚至是复杂的数据类型，如音频或视频文件。
+
+### 3、未来：Cache API
+- 一些现代浏览器支持新的 [Cache ](https://developer.mozilla.org/zh-CN/docs/Web/API/Cache)API
+- 这个API是为存储特定HTTP请求的响应文件而设计的，它对于像存储离线网站文件这样的事情非常有用，这样网站就可以在没有网络连接的情况下使用。
+- 缓存通常与 [Service Worker API](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API) 组合使用，尽管不一定非要这么做。
+- 简单的例子：[离线文件存储](https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Client-side_web_APIs/Client-side_storage#%E7%A6%BB%E7%BA%BF%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8)
+
+
+
+
