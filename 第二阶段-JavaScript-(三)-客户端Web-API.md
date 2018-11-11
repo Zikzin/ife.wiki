@@ -2062,5 +2062,40 @@ function windBackward() {
 - 简单的例子：[离线文件存储](https://developer.mozilla.org/zh-CN/docs/Learn/JavaScript/Client-side_web_APIs/Client-side_storage#%E7%A6%BB%E7%BA%BF%E6%96%87%E4%BB%B6%E5%AD%98%E5%82%A8)
 
 ### 4、存储简单数据 — web storage
+- [Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API) 非常容易使用 — 你只需存储简单的 键名/键值 对数据 (限制为字符串、数字等类型) 并在需要的时候检索其值。
+#### （1）基本语法
+a、访问 GitHub 上的 [web storage blank template](https://mdn.github.io/learning-area/javascript/apis/client-side-storage/web-storage/index.html)
+b、打开你浏览器开发者工具的 JavaScript 控制台、
+c、所有的 web storage 数据都包含在浏览器内两个类似于对象的结构中： [sessionStorage ](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/sessionStorage)和 [localStorage](https://developer.mozilla.org/zh-CN/docs/Web/API/Window/localStorage)。
+  - 一种方法，只要浏览器开着，数据就会一直保存 (关闭浏览器时数据会丢失) ，而第二种会一直保存数据，甚至到浏览器关闭又开启后也是这样。我们将在本文中使用第二种方法，因为它通常更有用。
+d、[Storage.setItem()](https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/setItem) 方法允许您在存储中保存一个数据项——它接受两个参数：数据项的名字及其值。试着把它输入到你的JavaScript控制台
 
+`localStorage.setItem('name','Chris');`
+
+e、[Storage.getItem()](https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/getItem) 方法接受一个参数——你想要检索的数据项的名称——并返回数据项的值。
+
+`var myName = localStorage.getItem('name');`
+
+`myName`
+
+ - 在输入第二行时，您应该会看到 myName变量现在包含name数据项的值。
+
+f、[Storage.removeItem()](https://developer.mozilla.org/zh-CN/docs/Web/API/Storage/removeItem) 方法接受一个参数——你想要删除的数据项的名称——并从 web storage 中删除该数据项。
+
+`localStorage.removeItem('name');`
+
+`var myName = localStorage.getItem('name');`
+
+`myName`
+
+ - 第三行现在应该返回 null —  name 项已经不存在于 web storage 中。
+
+#### （2）数据会一直存在
+
+
+#### （3）为每个域名分离储存
+#### （4）更复杂的例子
+
+
+ 
 
