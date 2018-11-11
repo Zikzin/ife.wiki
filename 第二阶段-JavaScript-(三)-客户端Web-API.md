@@ -2232,3 +2232,27 @@ f、[Storage.removeItem()](https://developer.mozilla.org/zh-CN/docs/Web/API/Stor
 
 - 注意: 在完成版本的源代码中， `<script src="index.js" **defer**></script>` 一行里， defer 属性指明在页面加载完成之前，<script>元素的内容不会执行。
 
+### 5、存储复杂数据 — IndexedDB
+#### (1) 通过一个笔记存储示例演示
+#### (2) 开始
+#### (3) 数据库初始设置
+#### (4) 添加数据到数据库
+#### (5) 显示数据
+#### (6) 删除一条笔记
+#### (7) 通过 IndexedDB 存储复杂数据
+
+### 6、离线文件存储
+#### (1) 一个 service worker 例子
+- **注册服务工作者**
+
+- **安装 service worker**
+
+- **响应未来的请求**
+
+- **测试离线示例**
+
+### 7、相关链接
+- Web storage API
+- IndexedDB API
+- Cookies
+- Service worker API
