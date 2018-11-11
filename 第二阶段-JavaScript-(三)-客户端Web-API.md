@@ -2091,11 +2091,144 @@ f、[Storage.removeItem()](https://developer.mozilla.org/zh-CN/docs/Web/API/Stor
  - 第三行现在应该返回 null —  name 项已经不存在于 web storage 中。
 
 #### （2）数据会一直存在
+- web storage 的一个关键特性是，数据在不同页面加载时都存在（甚至是当浏览器关闭后，对localStorage的而言）
+- 在不同的浏览器中再次打开Web Storage 空白模板
 
+` localStorage.setItem('name','Chris');`
+
+ `var myName = localStorage.getItem('name');`
+
+ `myName`
+ 
+ - 你应该看到 name 数据项返回
+
+- 现在关掉浏览器再把它打开
+
+`var myName = localStorage.getItem('name');`
+
+`myName`
+
+ - 你应该看到，尽管浏览器已经关闭，然后再次打开，但仍然可以使用该值。
 
 #### （3）为每个域名分离储存
+- 每个域都有一个单独的数据存储区(每个单独的网址都在浏览器中加载). 你 会看到，如果你加载两个网站（例如google.com和amazon.com）并尝试将某个项目存储在一个网站上，该数据项将无法从另一个网站获取。
+- 这是有道理的 - 你可以想象如果网站能够查看彼此的数据，就会出现安全问题！
+
 #### （4）更复杂的例子
+- 示例将允许你输入一个名称，然后该页面将刷新，以提供个性化问候。这种状态也会页面/浏览器重新加载期间保持，因为这个名称存储在Web Storage 中。
+- 示例文件：[personal-greeting.html](https://github.com/mdn/learning-area/blob/master/javascript/apis/client-side-storage/web-storage/personal-greeting.html)
+这包含一个具有标题，内容和页脚，以及用于输入您的姓名的表单的简单网站。
+ - a、首先创建对所有需要在此示例中操作的HTML功能的引用 - 我们将它们全部创建为**常量**，因为这些引用在应用程序的生命周期中不需要更改。
 
+`// 创建所需的常量`
 
+`const rememberDiv = document.querySelector('.remember');`
+
+`const forgetDiv = document.querySelector('.forget');`
+
+`const form = document.querySelector('form');`
+
+`const nameInput = document.querySelector('#entername');`
+
+`const submitBtn = document.querySelector('#submitname');`
+
+`const forgetBtn = document.querySelector('#forgetname');`
+
+`const h1 = document.querySelector('h1');`
+
+`const personalGreeting = document.querySelector('.personal-greeting');`
+
+ - 接下来，我们需要包含一个小小的事件监听器，以在按下提交按钮时阻止实际的提交表单动作自身，因为这不是我们想要的行为。
  
+`// 当按钮按下时阻止表单提交`
+
+`form.addEventListener('submit', function(e) {`
+
+  `e.preventDefault();`
+
+`});`
+
+ - 现在我们需要添加一个事件监听器，当单击“Say hello”按钮时，它的处理函数将会运行。这些注释详细解释了每一处都做了什么，但实际上我们在这里获取用户输入到文本输入框中的名字并使用`setItem()`将它保存在网络存储中，然后运行一个名为`nameDisplayCheck()`的函数来处理实际的网站文本的更新。
+
+`// run function when the 'Say hello' button is clicked`
+
+`submitBtn.addEventListener('click', function() {`
+
+  `// store the entered name in web storage`
+
+  `localStorage.setItem('name', nameInput.value);`
+
+  `// run nameDisplayCheck() to sort out displaying the`
+
+  `// personalized greetings and updating the form display`
+
+  `nameDisplayCheck();`
+
+`});`
+
+ - 此时，我们还需要一个事件处理程序。以便在单击“Forget”按钮时运行一个函数——且仅在单击“Say hello”按钮（两种表单状态来回切换）后才显示。在这个功能中，我们使用`removeItem()`从网络存储中删除项目name，然后再次运行`nameDisplayCheck()`以更新显示。
+
+`// run function when the 'Forget' button is clicked`
+
+`forgetBtn.addEventListener('click', function() {`
+
+  `// Remove the stored name from web storage`
+
+  `localStorage.removeItem('name');`
+
+  `// run nameDisplayCheck() to sort out displaying the`
+
+  `// generic greeting again and updating the form display`
+
+  `nameDisplayCheck();`
+
+`});`
+
+ - `nameDisplayCheck()`函数：在这里，我们通过使用`localStorage.getItem('name')`作为测试条件来检查name 数据项是否已经存储在Web Storage 中。如果它已被存储，则该调用的返回值为true; 如果没有，它会是false。如果是true，我们会显示个性化问候语，显示表格的“forget”部分，并隐藏表格的“Say hello”部分。如果是false，我们会显示一个通用问候语，并做相反的事。
+
+`// define the nameDisplayCheck() function`
+
+`function nameDisplayCheck() {`
+
+  `// check whether the 'name' data item is stored in web Storage`
+
+  `if(localStorage.getItem('name')) {`
+
+    `// If it is, display personalized greeting`
+
+    `let name = localStorage.getItem('name');`
+
+    `h1.textContent = 'Welcome, ' + name;`
+
+    `personalGreeting.textContent = 'Welcome to our website, ' + name + '! We hope you have fun while you are here.';`
+
+    `// hide the 'remember' part of the form and show the 'forget' part`
+
+    `forgetDiv.style.display = 'block';`
+
+    `rememberDiv.style.display = 'none';`
+
+  `} else {`
+
+    `// if not, display generic greeting`
+
+    `h1.textContent = 'Welcome to our website ';`
+
+    `personalGreeting.textContent = 'Welcome to our website. We hope you have fun while you are here.';`
+
+    `// hide the 'forget' part of the form and show the 'remember' part`
+
+    `forgetDiv.style.display = 'none';`
+
+    `rememberDiv.style.display = 'block';`
+
+  `}`
+
+`}`
+
+ - 最后：我们需要在每次加载页面时运行nameDisplayCheck()函数。如果我们不这样做，那么个性化问候不会在页面重新加载后保持。
+
+`document.body.onload = nameDisplayCheck;`
+
+- 注意: 在完成版本的源代码中， `<script src="index.js" **defer**></script>` 一行里， defer 属性指明在页面加载完成之前，<script>元素的内容不会执行。
 
