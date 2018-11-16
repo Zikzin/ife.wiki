@@ -51,15 +51,152 @@
 
 `NaN + 5; //NaN`
 
+- 可以使用内置函数 `isNaN()` 来判断一个变量是否为 NaN：
+
+`isNaN(NaN); // true`
+
+- JavaScript 还有两个特殊值：Infinity（正无穷）和 -Infinity（负无穷）：
+
+`1 / 0; //  Infinity`
+
+`-1 / 0; // -Infinity`
+
+- 可以使用内置函数 `isFinite()` 来判断一个变量是否是一个有穷数， 如果类型为Infinity, -Infinity 或 NaN则返回false：
+
+`isFinite(1/0); // false `
+
+`isFinite(Infinity); // false `
+
+`isFinite(NaN); // false `
+
+`isFinite(-Infinity); // false `
+
+`isFinite(0); // true `
+
+`isFinite(2e64); // true `
+
+`isFinite("0"); // true,如果是纯数值类型的检测，则返回false：Number.isFinite("0");`
+
+- **备注：**
+ - [parseInt()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/parseInt) 和 [parseFloat()](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/parseFloat) 函数会尝试逐个解析字符串中的字符，直到遇上一个无法被解析成数字的字符，然后返回该字符前所有数字字符组成的数字。
+ - 使用运算符 "+" 将字符串转换成数字，只要字符串中含有无法被解析成数字的字符，该字符串都将被转换成 NaN。
+
+`console.log(+'10.2abc');  // NaN`
+
+`console.log(parseInt('10.2abc'));  // 10`
+
+`console.log(parseFloat('10.2abc'));  // 10.2`
 
 
 ## 三、字符串
+- JavaScript 中的字符串是一串Unicode 字符序列。这对于那些需要和多语种网页打交道的开发者来说是个好消息。更准确地说，它们是一串UTF-16编码单元的序列，每一个编码单元由一个 16 位二进制数表示。每一个Unicode字符由一个或两个编码单元来表示。
+- 如果想表示一个单独的字符，只需使用**长度为 1** 的字符串
+- 通过访问字符串的  长度（编码单元的个数）属性可以得到它的长度。`"hello".length; // 5`
+- 这是我们第一次碰到 JavaScript 对象。我们有没有提过你可以像 [objects  ](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object)一样使用字符串？是的，字符串也有[methods](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/String#Methods)（方法）能让你操作字符串和获取字符串的信息。
+
+`"hello".charAt(0); // "h"`
+
+`"hello, world".replace("hello", "goodbye"); // "goodbye, world"`
+
+`"hello".toUpperCase(); // "HELLO"`
 
 ## 四、其他类型
+- null:表示一个空值（non-value），必须使用null关键字才能访问
+- undefined（未定义）:表示一个未初始化的值，也就是还没有被分配的值
+- JavaScript 允许声明变量但不对其赋值，一个未被赋值的变量就是 undefined 类型。
+- 还有一点需要说明的是，undefined 实际上是一个不允许修改的常量。
+
+- JavaScript 包含布尔类型，这个类型的变量有两个可能的值，分别是 true 和 false（两者都是关键字）。根据具体需要，JavaScript 按照如下规则将变量转换成布尔类型：
+ - false、0、空字符串("")、NaN、null 和 undefined 被转换为 false
+ - 所有其他值被转换为 true
+
+- 也可以使用 Boolean() 函数进行显式转换：
+
+`Boolean(""); // false`
+
+`Boolean(234); // true`
+
+- 不过一般没必要这么做，因为 JavaScript 会在需要一个布尔变量时隐式完成这个转换操作（比如在 if 条件语句中）。所以，有时我们可以把转换成布尔值后的变量分别称为 真值（true values）——即值为 true  和 假值（false values）——即值为 false；也可以分别称为“真的”（truthy）和“假的”（falsy）。
 
 ## 五、变量
+- 在 JavaScript 中声明一个新变量的方法是使用关键字 [let](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let) 、[const ](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const)和 [var](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/var)：
+- let 语句声明一个块级作用域的本地变量，并且可选的将其初始化为一个值。
+
+`let a;`
+
+`let name = 'Simon';`
+
+ - 下面是使用  let 声明变量作用域的例子：
+
+`// myLetVariable is *not* visible out here`
+
+`for (let myLetVariable = 0; myLetVariable < 5; myLetVariable++) {`
+
+  `// myLetVariable is only visible in here`
+
+`}`
+
+`// myLetVariable is *not* visible out here`
+
+- const 允许声明一个不可变的常量。这个常量在定义域内总是可见的。
+
+`const Pi = 3.14; // 设置 Pi 的值  `
+
+`Pi = 1; // 将会抛出一个错误因为你改变了一个常量的值。`
+
+- var 是最常见的声明变量的关键字。它没有其他两个关键字的种种限制。这是因为它是传统上在 JavaScript 声明变量的唯一方法。使用 var 声明的变量在它所声明的整个函数都是可见的。
+
+`var a;`
+
+`var name = "simon";`
+
+- 一个使用  var 声明变量的语句块的例子：
+
+`// myVarVariable *is* visible out here `
+
+`for (var myVarVariable = 0; myVarVariable < 5; myVarVariable++) { `
+
+  `// myVarVariable is visible to the whole function `
+
+`} `
+
+`// myVarVariable *is* visible out here`
+
+- 如果声明了一个变量却没有对其赋值，那么这个变量的类型就是 undefined。
+- JavaScript 与其他语言的（如 Java）的重要区别是在 JavaScript 中语句块（blocks）是没有作用域的，只有函数有作用域。因此如果在一个复合语句中（如 if 控制结构中）使用 var 声明一个变量，那么它的作用域是整个函数（复合语句在函数中）。 但是从 ECMAScript Edition 6 开始将有所不同的， let 和 const 关键字允许你创建块作用域的变量。
+
 
 ## 六、运算符
+- JavaScript的算术操作符包括 +、-、*、/ 和 % ——求余（[与模运算不同](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators#%E6%B1%82%E4%BD%99_%28%29)）。赋值使用 = 运算符，此外还有一些复合运算符，如 += 和 -=，它们等价于 x = x op y。
+
+`x += 5; // 等价于 x = x + 5;`
+
+- 可以使用 ++ 和 -- 分别实现变量的自增和自减。两者都可以作为前缀或后缀操作符使用。
+- [+操作符](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators#.E5.8A.A0.E6.B3.95_(.2B))还可以用来连接字符串：
+
+`"hello" + " world"; // hello world`
+
+- 如果你用一个字符串加上一个数字（或其他值），那么操作数都会被首先转换为字符串。如下所示：
+
+`"3" + 4 + 5; // 345`
+
+`3 + 4 + "5"; // 75`
+
+ - 技巧——通过与空字符串相加，可以将某个变量快速转换成字符串类型。
+
+- JavaScript 中的[比较操作](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Comparison_Operators)使用 <、>、<= 和 >=，这些运算符对于数字和字符串都通用。相等的比较稍微复杂一些。由两个“=（等号）”组成的相等运算符有类型自适应的功能，具体例子如下：
+
+`123 == "123" // true`
+
+`1 == true; // true`
+
+- 如果在比较前不需要自动类型转换，应该使用由三个“=（等号）”组成的相等运算符：
+
+`1 === true; //false`
+
+`123 === "123"; // false`
+
+
 
 ## 七、控制结构
 
