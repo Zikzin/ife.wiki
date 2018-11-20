@@ -196,9 +196,142 @@
 
 `123 === "123"; // false`
 
+- JavaScript 还支持 != 和 !== 两种不等运算符，具体区别与两种相等运算符的区别类似
+- JavaScript 还提供了 [位操作符](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Bitwise_Operators)。
 
 
 ## 七、控制结构
+-JavaScript 的控制结构与其他类 C 语言类似。可以使用 if 和 else 来定义条件语句，还可以连起来使用：
+
+`var name = "kittens";`
+
+`if (name == "puppies") {`
+
+  `name += "!";`
+
+`} else if (name == "kittens") {`
+
+  `name += "!!";`
+
+`} else {`
+
+  `name = "!" + name;`
+
+`}`
+
+`name == "kittens!!"; // true`
+
+- JavaScript 支持 while 循环和 do-while 循环。前者适合常见的基本循环操作，如果需要循环体至少被执行一次则可以使用 do-while：
+
+`while (true) {`
+
+  `// 一个无限循环！`
+
+`}`
+
+`var input;`
+
+`do {`
+
+  `input = get_input();`
+
+`} while (inputIsNotValid(input))`
+
+- JavaScript 的 for 循环与 C 和 Java 中的相同，使用时可以在一行代码中提供控制信息。
+
+`for (var i = 0; i < 5; i++) {`
+
+  `// 将会执行五次`
+
+`}`
+
+- JavaScript 也还包括其他两种重要的 for 循环：
+  -  [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of)
+
+`for (let value of array) {`
+
+  `// do something with value`
+
+`}`
+
+ - 和 [for...in](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in) ：
+
+`for (let property in object) {`
+
+  `// do something with object property`
+
+`}`
+
+- && 和 || 运算符使用短路逻辑（short-circuit logic），是否会执行第二个语句（操作数）取决于第一个操作数的结果。在需要访问某个对象的属性时，使用这个特性可以事先检测该对象是否为空：
+
+`var name = o && o.getName();`
+
+- 或运算可以用来设置默认值：
+
+`var name = otherName || "default";`
+
+- 用于条件表达式的三元操作符
+
+`var allowed = (age > 18) ? "yes" : "no";`
+
+- 在需要多重分支时可以使用  基于一个数字或字符串的switch 语句：
+
+`switch(action) {`
+
+    `case 'draw':`
+
+        `drawIt();`
+
+        `break;`
+
+    `case 'eat':`
+
+        `eatIt();`
+
+        `break;`
+
+    `default:`
+
+        `doNothing();`
+
+`}`
+
+ - 如果你不使用 break 语句，JavaScript 解释器将会执行之后 case 中的代码。除非是为了调试，一般你并不需要这个特性，所以大多数时候不要忘了加上 break。
+
+
+`switch(a) {`
+
+    `case 1: // 继续向下`
+
+    `case 2:`
+
+        `eatIt();`
+
+        `break;`
+
+    `default:`
+
+        `doNothing();`
+
+`}`
+
+- default 语句是可选的。switch 和 case 都可以使用需要运算才能得到结果的表达式；在 switch 的表达式和 case 的表达式是使用 === 严格相等运算符进行比较的：
+
+`switch(1 + 3){`
+
+    `case 2 + 2:`
+
+        `yay();`
+
+        `break;`
+
+    `default:`
+
+        `neverhappens();`
+
+`}`
+
+
 
 ## 八、对象
 
